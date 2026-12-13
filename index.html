@@ -1,12 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script async src="https://www.googletagmanager.com/gtm.js?id=G-QJ6YDKD64Q"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Digital Practises — The Digital Growth &amp; Instagram Studio | Doruk Adakoğlu</title>
@@ -58,27 +52,29 @@
                     },
                     colors: {
                         ink: '#111111',
+                        accent: '#9d79bc',
                         darkBtn: '#0F0F0F',
                         pitch: '#050505',
                         cardDark: '#080808',
-                        muted: '#8A8A8A',
+                        muted: '#873ec7',
                         mutedDark: '#767676',
                     }
                 }
             }
         }
     </script>
-
     <style>
         :root {
             --ink: #111111;
+            --accent: #9d79bc;
             --muted: #8A8A8A;
             --grid-line: rgba(0, 0, 0, 0.045);
             --grid-line-dark: rgba(255, 255, 255, 0.055);
+            --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         html {
-            scroll-behavior: smooth;
             background-color: #FFFFFF;
             color: #111111;
             font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
@@ -89,13 +85,153 @@
         body {
             background-color: #FFFFFF;
             color: #111111;
-            overflow-x: hidden;
+            overflow-x: clip;
             position: relative;
         }
 
         ::selection {
-            background-color: #111111;
+            background-color: #585555;
             color: #FFFFFF;
+        }
+
+        /* ================================================================= */
+        /* TOP SCROLL PROGRESS HAIRLINE                                      */
+        /* ================================================================= */
+        #scroll-progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2px;
+            width: 0%;
+            background: linear-gradient(90deg, #111111 0%, #9d79bc 100%);
+            z-index: 60;
+            pointer-events: none;
+        }
+
+        /* ================================================================= */
+        /* GPU-COMPOSITED PAGE-LOAD & SCROLL-TRIGGERED REVEALS (NO BLUR LAG) */
+        /* ================================================================= */
+        [data-hero-enter] {
+            opacity: 0;
+            transform: translate3d(0, 22px, 0);
+            transition:
+                opacity 0.75s var(--ease-expo),
+                transform 0.85s var(--ease-expo);
+        }
+
+        body.is-loaded [data-hero-enter] {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+
+        [data-reveal] {
+            opacity: 0;
+            transform: translate3d(0, 26px, 0);
+            transition:
+                opacity 0.75s var(--ease-expo),
+                transform 0.85s var(--ease-expo);
+            transition-delay: var(--reveal-delay, 0ms);
+        }
+
+        [data-reveal="scale"] {
+            transform: translate3d(0, 28px, 0) scale(0.975);
+        }
+
+        [data-reveal="left"] {
+            transform: translate3d(-22px, 0, 0);
+        }
+
+        [data-reveal="right"] {
+            transform: translate3d(22px, 0, 0);
+        }
+
+        [data-reveal].is-revealed {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+        }
+
+        .line-mask {
+            display: block;
+            overflow: hidden;
+            padding-bottom: 0.1em;
+            margin-bottom: -0.1em;
+        }
+
+        .line-mask-inner {
+            display: block;
+            transform: translate3d(0, 108%, 0);
+            transition: transform 0.85s var(--ease-expo);
+            transition-delay: var(--line-delay, 0ms);
+        }
+
+        body.is-loaded .line-mask-inner,
+        .is-revealed .line-mask-inner {
+            transform: translate3d(0, 0, 0);
+        }
+
+        /* ================================================================= */
+        /* HERO ROTATING ACCENT WORD (#9d79bc)                               */
+        /* ================================================================= */
+        .hero-rotator-slot {
+            display: inline-grid;
+            vertical-align: baseline;
+            position: relative;
+            transition: width 0.5s var(--ease-expo);
+        }
+
+        .hero-rotator-word {
+            grid-area: 1 / 1;
+            color: #9d79bc;
+            white-space: nowrap;
+            opacity: 0;
+            transform: translate3d(0, 28%, 0);
+            transition:
+                opacity 0.45s var(--ease-expo),
+                transform 0.55s var(--ease-expo);
+            pointer-events: none;
+        }
+
+        .hero-rotator-word.is-active {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+            pointer-events: auto;
+        }
+
+        .hero-rotator-word.is-leaving {
+            opacity: 0;
+            transform: translate3d(0, -28%, 0);
+        }
+
+        /* ================================================================= */
+        /* HERO DYNAMIC BACKGROUND WAVE MESH (#9d79bc)                       */
+        /* ================================================================= */
+        .hero-wave-bg {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+            -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.9) 74%, transparent 100%);
+            mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.9) 74%, transparent 100%);
+        }
+
+        #hero-wave-canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            [data-hero-enter],
+            [data-reveal],
+            .line-mask-inner {
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
+            }
+            .hero-rotator-word {
+                transition: none !important;
+            }
         }
 
         /* Swiss-Modernist Vertical Architectural Grid Overlay */
@@ -190,64 +326,94 @@
             transform: rotate(45deg);
         }
 
-        /* Luminous Iridescent Hero Sphere */
-        @keyframes orbFloat {
-            0%, 100% {
-                transform: translate3d(0, 0, 0) scale(1);
-            }
-            50% {
-                transform: translate3d(0, -10px, 0) scale(1.018);
-            }
-        }
-
-        @keyframes orbHueDrift {
-            0%, 100% {
-                filter: hue-rotate(0deg) saturate(1.06);
-            }
-            50% {
-                filter: hue-rotate(12deg) saturate(1.14);
-            }
-        }
-
-        .iridescent-orb {
+        /* Hero DP Centerpiece */
+        .dp-stage {
             position: relative;
-            border-radius: 9999px;
-            background:
-                radial-gradient(circle at 28% 22%, rgba(217, 245, 255, 0.96) 0%, rgba(168, 230, 255, 0.78) 22%, rgba(168, 230, 255, 0) 52%),
-                radial-gradient(circle at 76% 32%, rgba(255, 77, 157, 0.92) 0%, rgba(255, 117, 143, 0.65) 28%, rgba(255, 77, 157, 0) 60%),
-                radial-gradient(circle at 72% 78%, rgba(255, 179, 107, 0.95) 0%, rgba(255, 224, 178, 0.72) 28%, rgba(255, 179, 107, 0) 58%),
-                radial-gradient(circle at 26% 78%, rgba(168, 230, 255, 0.95) 0%, rgba(196, 240, 255, 0.65) 30%, rgba(168, 230, 255, 0) 60%),
-                radial-gradient(circle at 48% 50%, #5B46F6 0%, #7B61FF 44%, #8F9BFF 78%, #D9F3FF 100%);
-            box-shadow:
-                inset -18px -22px 46px rgba(255, 255, 255, 0.42),
-                inset 16px 18px 42px rgba(255, 255, 255, 0.55),
-                0 32px 80px -28px rgba(91, 70, 246, 0.24);
-            animation: orbFloat 8s ease-in-out infinite, orbHueDrift 11s ease-in-out infinite;
+            width: 100%;
+            max-width: 490px;
+            min-height: 310px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 1000px;
+            padding: 20px 8px;
+            user-select: none;
         }
 
-        .iridescent-orb::after {
-            content: '';
+        .dp-ambient-glow {
             position: absolute;
-            inset: 0;
+            width: 76%;
+            height: 68%;
             border-radius: 9999px;
-            background: radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0) 46%);
+            background: radial-gradient(circle at 48% 50%, rgba(157, 121, 188, 0.34) 0%, rgba(157, 121, 188, 0.12) 52%, transparent 76%);
+            filter: blur(36px);
+            z-index: 0;
             pointer-events: none;
+        }
+
+        .dp-card {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            padding: 24px 16px;
+            border-radius: 22px;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            overflow: visible;
+            transform-style: preserve-3d;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            animation: dpCardFloat 6.5s ease-in-out infinite;
+        }
+
+        .dp-card-meta {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            color: #71717A;
+            margin-bottom: 14px;
+        }
+
+        .dp-wordmark-row {
+            min-height: 96px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px 0;
+        }
+
+        .dp-wordmark {
+            display: inline-flex;
+            align-items: baseline;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.045em;
+            line-height: 1;
+            color: #ffffff;
+            font-size: clamp(3.5rem, 6vw, 5.25rem);
+        }
+
+        .dp-anchor {
+            display: inline-block;
+        }
+
+        @keyframes dpCardFloat {
+            0%, 100% { translate: 0 0; }
+            50% { translate: 0 -10px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .dp-card { animation: none; }
         }
 
         /* Mouse Scroll Indicator */
         @keyframes scrollWheel {
-            0% {
-                opacity: 1;
-                transform: translateY(0);
-            }
-            75% {
-                opacity: 0.2;
-                transform: translateY(7px);
-            }
-            100% {
-                opacity: 0;
-                transform: translateY(8px);
-            }
+            0% { opacity: 1; transform: translateY(0); }
+            75% { opacity: 0.2; transform: translateY(7px); }
+            100% { opacity: 0; transform: translateY(8px); }
         }
 
         .scroll-wheel-dot {
@@ -275,22 +441,22 @@
 
         /* Outlined Hollow-Stroke Display Metrics */
         .hollow-metric {
-            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-            font-weight: 600;
-            color: transparent;
-            -webkit-text-stroke: 1.25px #1A1A1A;
-            letter-spacing: -0.03em;
-            line-height: 1.04;
-            font-variant-numeric: tabular-nums;
-            transition: color 0.25s ease, -webkit-text-stroke-color 0.25s ease;
-        }
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-weight: 600;
+    color: transparent;
+    -webkit-text-stroke: 1.25px #9d79bc;
+    letter-spacing: -0.03em;
+    line-height: 1.04;
+    font-variant-numeric: tabular-nums;
+    transition: color 0.25s ease, -webkit-text-stroke-color 0.25s ease;
+}
 
         .metric-item:hover .hollow-metric {
-            color: #111111;
-            -webkit-text-stroke: 1.25px #111111;
+            color: #873ec7;
+            -webkit-text-stroke: 1.25px #873ec7;
         }
 
-        /* Rectangular Marketina Buttons */
+        /* Rectangular Buttons */
         .btn-rect-dark {
             background-color: #0F0F0F;
             color: #FFFFFF;
@@ -302,12 +468,12 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            transition: background-color 0.2s ease, transform 0.2s ease;
+            transition: background-color 0.2s ease, transform 0.25s var(--ease-expo);
         }
 
         .btn-rect-dark:hover {
             background-color: #27272A;
-            transform: translateY(-1px);
+            transform: translateY(-2px);
         }
 
         .btn-rect-light {
@@ -321,44 +487,163 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            transition: background-color 0.2s ease, transform 0.2s ease;
+            transition: background-color 0.2s ease, transform 0.25s var(--ease-expo);
         }
 
         .btn-rect-light:hover {
             background-color: #F4F4F5;
-            transform: translateY(-1px);
+            transform: translateY(-2px);
         }
 
         /* Work Card Zoom */
         .work-card-media {
-            transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: transform 0.7s var(--ease-expo);
         }
 
         .work-card:hover .work-card-media {
-            transform: scale(1.035);
+            transform: scale(1.04);
         }
 
-        /* iPhone Mockup Bottom Fade Mask */
-        .iphone-fade-wrapper {
-            position: relative;
-            -webkit-mask-image: linear-gradient(to bottom, #000 66%, rgba(0, 0, 0, 0.45) 86%, transparent 100%);
-            mask-image: linear-gradient(to bottom, #000 66%, rgba(0, 0, 0, 0.45) 86%, transparent 100%);
+        /* Smooth FAQ Accordion Panel */
+        .faq-panel-wrap {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.35s var(--ease-expo);
         }
 
-        /* Reveal on Scroll */
-        .reveal-block {
-            opacity: 0;
-            transform: translateY(18px);
-            transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        .faq-item.is-open .faq-panel-wrap {
+            grid-template-rows: 1fr;
         }
 
-        .reveal-block.is-visible {
-            opacity: 1;
-            transform: translateY(0);
+        .faq-panel-inner {
+            overflow: hidden;
         }
+        /* Faded purple (#9d79bc) translucent background ONLY for the article body box & archive cards */
+        #dynamic-view-container article > div.rounded-\[16px\],
+        #dynamic-view-container article.rounded-\[16px\] {
+            background-color: rgba(157, 121, 188, 0.15) !important;
+            border-color: rgba(157, 121, 188, 0.35) !important;
+        }
+
+        /* Soft faded purple tint for inner callout boxes & tables inside articles */
+        .article-content-section div[style*="background-color"] {
+            background-color: rgba(157, 121, 188, 0.12) !important;
+            border-color: rgba(157, 121, 188, 0.3) !important;
+        }
+        /* Bold text color over the faded purple (#873ec7) article background */
+        .article-content-section strong,
+        .article-content-section b {
+            color: #873ec7 !important;
+        }
+        html,
+body,
+main,
+section,
+header {
+    background-color: #050505 !important;
+    color: #FFFFFF !important;
+}
+
+.vertical-grid-col {
+    border-left: 1px solid rgba(255, 255, 255, 0.055) !important;
+}
+
+.vertical-grid-col:last-child {
+    border-right: 1px solid rgba(255, 255, 255, 0.055) !important;
+}
+
+.text-ink,
+.text-mutedDark,
+h1, h2, h3, h4, p, li, a, label {
+    color: #FFFFFF;
+}
+
+.text-muted {
+    color: #9d79bc !important;
+}
+
+/* Keep article body & archive cards faded purple, and keep their text readable */
+#dynamic-view-container article > div.rounded-\[16px\],
+#dynamic-view-container article.rounded-\[16px\] {
+    background-color: rgba(157, 121, 188, 0.15) !important;
+    border-color: rgba(157, 121, 188, 0.35) !important;
+}
+
+.article-content-section,
+.article-content-section p,
+.article-content-section li,
+.article-content-section td,
+.article-content-section th {
+    color: #F4F4F5 !important;
+}
+
+.article-content-section strong,
+.article-content-section b,
+.article-content-section h3,
+.article-content-section h4 {
+    color: #D6BCEB !important;
+}
+/* 1. Faded purple background on the article body container (not black) */
+#dynamic-view-container article > div.rounded-\[16px\],
+#dynamic-view-container article.rounded-\[16px\],
+#dynamic-view-container .article-content-section {
+    background-color: rgba(157, 121, 188, 0.16) !important;
+    border-color: rgba(157, 121, 188, 0.35) !important;
+}
+
+/* Keep text inside the faded purple article box crisp and readable */
+#dynamic-view-container .article-content-section,
+#dynamic-view-container .article-content-section p,
+#dynamic-view-container .article-content-section li,
+#dynamic-view-container .article-content-section td,
+#dynamic-view-container .article-content-section th {
+    color: #F4F4F5 !important;
+}
+
+#dynamic-view-container .article-content-section strong,
+#dynamic-view-container .article-content-section b,
+#dynamic-view-container .article-content-section h3,
+#dynamic-view-container .article-content-section h4 {
+    color: #E2C7FA !important;
+}
+
+/* 2. Turn dark / grey letters on the black website into white */
+body:not(.article-view) .text-ink,
+#view-home .text-ink,
+#view-home h1,
+#view-home h2,
+#view-home h3,
+#view-home h4,
+#view-home p,
+#view-home li,
+#view-home a:not(.btn-rect-dark):not(.btn-rect-light) {
+    color: #FFFFFF !important;
+}
+
+#view-home .text-mutedDark {
+    color: #E4E4E7 !important;
+}
+
+/* Keep the secondary two-tone phrase in #9d79bc so it stands out on black */
+#view-home .text-muted {
+    color: #9d79bc !important;
+}
+/* Make outer article container one uniform purple and inner section transparent */
+#dynamic-view-container article > div.rounded-\[16px\],
+#dynamic-view-container article.rounded-\[16px\] {
+    background-color: rgba(157, 121, 188, 0.16) !important;
+    border-color: rgba(157, 121, 188, 0.35) !important;
+}
+
+#dynamic-view-container .article-content-section {
+    background-color: transparent !important;
+}
     </style>
 </head>
 <body class="bg-white text-ink">
+
+    <!-- Top Scroll Progress Line -->
+    <div id="scroll-progress-bar" aria-hidden="true"></div>
 
     <!-- ===================================================================== -->
     <!-- SUBTLE FULL-HEIGHT ARCHITECTURAL VERTICAL GRID LINES                  -->
@@ -387,8 +672,8 @@
         <div class="max-w-[1280px] mx-auto px-6 md:px-12 h-24 flex items-center justify-between">
 
             <!-- Top Left: Monochrome Social Icon Row -->
-            <div class="pointer-events-auto flex items-center gap-[18px] text-ink">
-                                <!-- Instagram -->
+            <div data-hero-enter style="transition-delay: 40ms;" class="pointer-events-auto flex items-center gap-[18px] text-ink">
+                <!-- Instagram -->
                 <a href="https://www.instagram.com/digitalpractises/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="hover:opacity-55 transition-opacity">
                     <svg class="w-[14px] h-[14px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
@@ -401,13 +686,13 @@
                     <svg class="w-[14px] h-[14px]" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
                     </svg>
- </a>
+                </a>
                 <!-- Facebook -->
-<a href="https://www.facebook.com/people/Digital-Practises/61569801524778/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="text-ink hover:opacity-55 transition-opacity">
-    <svg class="w-[14px] h-[14px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M13.5 22v-8.2h2.75l.42-3.2H13.5V8.55c0-.93.26-1.56 1.59-1.56h1.7V4.13c-.29-.04-1.3-.13-2.48-.13-2.45 0-4.13 1.5-4.13 4.25v2.35H7.4v3.2h2.78V22h3.32z"/>
-    </svg>
-</a>
+                <a href="https://www.facebook.com/people/Digital-Practises/61569801524778/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="text-ink hover:opacity-55 transition-opacity">
+                    <svg class="w-[14px] h-[14px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M13.5 22v-8.2h2.75l.42-3.2H13.5V8.55c0-.93.26-1.56 1.59-1.56h1.7V4.13c-.29-.04-1.3-.13-2.48-.13-2.45 0-4.13 1.5-4.13 4.25v2.35H7.4v3.2h2.78V22h3.32z"/>
+                    </svg>
+                </a>
                 <!-- Ko-fi / Portfolio -->
                 <a href="https://ko-fi.com/digitalpractises" target="_blank" rel="noopener noreferrer" aria-label="Ko-fi Blueprints &amp; Portfolio" class="hover:opacity-55 transition-opacity">
                     <svg class="w-[15px] h-[15px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -419,17 +704,15 @@
             </div>
 
             <!-- Top Center: Origami-Style "DP" Monogram -->
-<a href="#home" data-route="home" aria-label="Digital Practises Home" class="pointer-events-auto inline-flex items-center justify-center text-ink hover:opacity-75 transition-opacity">
-    <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- D (angled chamfered right edge matching angular origami style) -->
-        <path d="M5 7H11.5L16.5 12V24L11.5 29H5V7Z" stroke="#111111" stroke-width="2.1" stroke-linejoin="round"/>
-        <!-- P (angled bowl and stem) -->
-        <path d="M20.5 29V7H27.5L31.5 11V15L27.5 19H20.5" stroke="#111111" stroke-width="2.1" stroke-linejoin="round"/>
-    </svg>
-</a>
+            <a href="#home" data-route="home" data-hero-enter style="transition-delay: 90ms;" aria-label="Digital Practises Home" class="pointer-events-auto inline-flex items-center justify-center text-white hover:opacity-75 transition-opacity">
+                <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 7H11.5L16.5 12V24L11.5 29H5V7Z" stroke="#FFFFFF" stroke-width="2.1" stroke-linejoin="round"/>
+                    <path d="M20.5 29V7H27.5L31.5 11V15L27.5 19H20.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linejoin="round"/>
+                </svg>
+            </a>
 
             <!-- Top Right: Signature Rotating Circular MENU • MENU • MENU Badge -->
-            <button type="button" id="circular-menu-btn" aria-label="Open Navigation Menu" aria-expanded="false" class="menu-trigger-btn pointer-events-auto relative w-16 h-16 flex items-center justify-center rounded-full bg-white/85 backdrop-blur-xs cursor-pointer focus:outline-none">
+            <button type="button" id="circular-menu-btn" data-hero-enter style="transition-delay: 140ms;" aria-label="Open Navigation Menu" aria-expanded="false" class="menu-trigger-btn pointer-events-auto relative w-16 h-16 flex items-center justify-center rounded-full bg-white/85 backdrop-blur-xs cursor-pointer focus:outline-none">
                 <svg class="w-16 h-16 menu-ring-spin" viewBox="0 0 100 100">
                     <defs>
                         <path id="menuCirclePath" d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" />
@@ -438,7 +721,6 @@
                         <textPath href="#menuCirclePath" startOffset="0%">MENU • MENU • MENU •</textPath>
                     </text>
                 </svg>
-                <!-- Center Thin Crosshair (+) that morphs to (×) -->
                 <span class="menu-crosshair absolute inset-0 flex items-center justify-center pointer-events-none">
                     <svg class="w-4 h-4 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
                         <line x1="12" y1="5" x2="12" y2="19"></line>
@@ -453,7 +735,6 @@
     <!-- FULL-SCREEN NAVIGATION OVERLAY                                        -->
     <!-- ===================================================================== -->
     <div id="fullscreen-menu-overlay" class="fixed inset-0 z-30 hidden bg-[#090909] text-white transition-opacity duration-300">
-        <!-- Subtle vertical lines inside overlay -->
         <div class="footer-grid-overlay" aria-hidden="true">
             <div class="footer-grid-inner">
                 <div class="footer-grid-col"></div>
@@ -526,24 +807,38 @@
     <!-- ===================================================================== -->
     <main id="view-home" data-page-view="home" class="relative z-10">
 
-        <!-- 3. HERO SECTION -->
-        <section class="pt-32 pb-16 md:pt-40 md:pb-20">
-            <div class="max-w-[1280px] mx-auto px-6 md:px-12">
+        <!-- 3. HERO SECTION WITH DYNAMIC #9d79bc WAVE MESH & ROTATING HEADLINE -->
+        <section id="hero-section" class="relative pt-32 pb-16 md:pt-40 md:pb-20 overflow-hidden">
+            <!-- Dynamic Flowing #9d79bc Wave Mesh Background -->
+            <div class="hero-wave-bg" aria-hidden="true">
+                <canvas id="hero-wave-canvas"></canvas>
+            </div>
+
+            <div class="relative z-10 max-w-[1280px] mx-auto px-6 md:px-12">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
 
-                    <!-- Left Column (Asymmetric 1.05fr) -->
+                    <!-- Left Column -->
                     <div class="lg:col-span-6 space-y-7">
-                        <h1 class="font-display font-semibold text-ink tracking-[-0.035em] leading-[1.06]" style="font-size: clamp(2.85rem, 5.1vw, 4.55rem);">
-                            The digital<br>
-                            growth studio.
+                        <h1 class="font-display font-semibold text-ink tracking-[-0.035em] leading-[1.08]" style="font-size: clamp(2.7rem, 4.9vw, 4.45rem);">
+                            <span class="line-mask"><span class="line-mask-inner" style="--line-delay: 120ms;">The digital</span></span>
+                            <span class="line-mask">
+                                <span class="line-mask-inner" style="--line-delay: 240ms;">
+                                    <span class="hero-rotator-slot" id="heroRotatorSlot" aria-live="polite">
+                                        <span class="hero-rotator-word is-active">growth</span>
+                                        <span class="hero-rotator-word">content</span>
+                                        <span class="hero-rotator-word">strategy</span>
+                                        <span class="hero-rotator-word">brand</span>
+                                    </span><span>&nbsp;studio.</span>
+                                </span>
+                            </span>
                         </h1>
 
-                        <p class="text-[1.0625rem] sm:text-[1.15rem] leading-[1.58] max-w-[430px] font-normal">
+                        <p data-hero-enter style="transition-delay: 360ms;" class="text-[1.0625rem] sm:text-[1.15rem] leading-[1.58] max-w-[430px] font-normal">
                             <span class="text-ink font-medium">Our integrated content frameworks are meticulously</span>
                             <span class="text-muted"> designed to turn attention into measurable pipeline.</span>
                         </p>
 
-                        <div class="pt-1">
+                        <div data-hero-enter style="transition-delay: 480ms;" class="pt-1">
                             <a href="https://zcal.co/digitalpractises/60min" target="_blank" rel="noopener noreferrer" class="btn-rect-dark">
                                 <span>Get in touch</span>
                                 <span aria-hidden="true" class="text-xs leading-none">↗</span>
@@ -551,14 +846,26 @@
                         </div>
                     </div>
 
-                    <!-- Right Column: Large Luminous Iridescent Gradient Sphere -->
-                    <div class="lg:col-span-6 flex items-center justify-center lg:justify-end">
-                        <div class="iridescent-orb w-[310px] h-[310px] sm:w-[410px] sm:h-[410px] lg:w-[455px] lg:h-[455px]" role="img" aria-label="Luminous iridescent gradient sphere"></div>
+                    <!-- Right Column: Minimal Kinetic DP Centerpiece -->
+                    <div data-hero-enter style="transition-delay: 300ms;" class="lg:col-span-6 flex items-center justify-center lg:justify-end">
+                        <div class="dp-stage" id="dpStage" data-parallax="-20">
+                            <div class="dp-ambient-glow" aria-hidden="true"></div>
+                            <div class="dp-card" id="dpCard" aria-label="DP — est. 2023">
+                                <div class="dp-card-meta">
+                                    <span class="dp-card-year">est. 2023</span>
+                                </div>
+                                <div class="dp-wordmark-row">
+                                    <div class="dp-wordmark" id="dpHeroWordmark">
+                                        <span class="dp-anchor">DP</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Bottom Center Mouse-Scroll Indicator -->
-                <div class="mt-16 md:mt-24 flex justify-center">
+                <div data-hero-enter style="transition-delay: 620ms;" class="mt-16 md:mt-24 flex justify-center">
                     <a href="#trusted-strip" aria-label="Scroll down" class="w-[20px] h-[32px] rounded-full border-[1.5px] border-ink/75 flex items-start justify-center pt-1.5 hover:border-ink transition-colors">
                         <span class="scroll-wheel-dot w-[2px] h-[5px] rounded-full bg-ink block"></span>
                     </a>
@@ -566,72 +873,66 @@
             </div>
         </section>
 
-        <!-- 4. TRUSTED BY STRIP (LOGO BAR) -->
+        <!-- 4. TRUSTED BY STRIP (LOGO BAR WITH STAGGERED REVEAL) -->
         <section id="trusted-strip" class="py-10 md:py-14">
             <div class="max-w-[1280px] mx-auto px-6 md:px-12">
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-                    <div class="text-xs sm:text-[13px] font-medium text-ink/80 flex items-center gap-2 shrink-0">
+                    <div data-reveal style="--reveal-delay: 0ms;" class="text-xs sm:text-[13px] font-medium text-WHİTE/80 flex items-center gap-2 shrink-0">
                         <span class="w-1.5 h-1.5 rounded-full bg-ink inline-block"></span>
                         <span>Trusted by ambitious brands</span>
                     </div>
 
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-8 sm:gap-10 lg:gap-12 items-center text-ink">
-  <!-- Partner 1: LavLife -->
-  <div class="flex items-center gap-2.5 opacity-90 hover:opacity-100 transition-opacity">
-    <img src="assests/lavlife.png" alt="LavLife logo" class="h-6 w-auto max-w-[90px] object-contain shrink-0">
-    <span class="font-semibold text-base tracking-tight">LavLife</span>
-  </div>
+                        <div data-reveal style="--reveal-delay: 50ms;" class="flex items-center gap-2.5 opacity-90 hover:opacity-100 transition-opacity">
+                            <img src="./logos/lavlife.png" alt="LavLife logo" class="h-6 w-auto max-w-[90px] object-contain shrink-0">
+                            <span class="font-semibold text-base tracking-tight">LavLife</span>
+                        </div>
 
-  <!-- Partner 2: BIGO Live -->
-  <div class="flex items-center gap-2.5 opacity-90 hover:opacity-100 transition-opacity">
-    <img src="assests/bigo.png" alt="BIGO Live logo" class="h-6 w-auto max-w-[90px] object-contain shrink-0">
-    <span class="font-semibold text-base tracking-tight">BIGO Live</span>
-  </div>
+                        <div data-reveal style="--reveal-delay: 100ms;" class="flex items-center gap-2.5 opacity-90 hover:opacity-100 transition-opacity">
+                            <img src="./logos/bigo.png" alt="BIGO Live logo" class="h-6 w-auto max-w-[90px] object-contain shrink-0">
+                            <span class="font-semibold text-base tracking-tight">BIGO Live</span>
+                        </div>
 
-  <!-- Partner 3: VDU Alumni -->
-  <div class="flex items-center gap-2.5 opacity-90 hover:opacity-100 transition-opacity">
-    <img src="assests/vdu.png" alt="VDU Alumni logo" class="h-6 w-auto max-w-[90px] object-contain shrink-0">
-    <span class="font-semibold text-base tracking-tight">VDU Alumni</span>
-  </div>
+                        <div data-reveal style="--reveal-delay: 150ms;" class="flex items-center gap-2.5 opacity-90 hover:opacity-100 transition-opacity">
+                            <img src="./logos/vdu.png" alt="VDU Alumni logo" class="h-6 w-auto max-w-[90px] object-contain shrink-0">
+                            <span class="font-semibold text-base tracking-tight">VDU Alumni</span>
+                        </div>
 
-  <!-- Partner 4: Suatas -->
-  <div class="flex items-center gap-2.5 opacity-90 hover:opacity-100 transition-opacity">
-    <img src="assests/suatas.png" alt="Suatas logo" class="h-6 w-auto max-w-[90px] object-contain shrink-0">
-    <span class="font-semibold text-base tracking-tight">Suatas</span>
-  </div>
+                        <div data-reveal style="--reveal-delay: 200ms;" class="flex items-center gap-2.5 opacity-90 hover:opacity-100 transition-opacity">
+                            <img src="./logos/suatas.png" alt="Suatas logo" class="h-6 w-auto max-w-[90px] object-contain shrink-0">
+                            <span class="font-semibold text-base tracking-tight">Suatas</span>
+                        </div>
 
-  <!-- Partner 5: iEL -->
-  <div class="flex items-center gap-2.5 opacity-90 hover:opacity-100 transition-opacity">
-    <img src="assests/copi.png" alt="iEL logo" class="h-6 w-auto max-w-[90px] object-contain shrink-0">
-    <span class="font-semibold text-base tracking-tight">iEL</span>
-  </div>
+                        <div data-reveal style="--reveal-delay: 250ms;" class="flex items-center gap-2.5 opacity-90 hover:opacity-100 transition-opacity">
+                            <img src="./logos/copi.png" alt="iEL logo" class="h-6 w-auto max-w-[90px] object-contain shrink-0">
+                            <span class="font-semibold text-base tracking-tight">iEL</span>
+                        </div>
 
-  <!-- Partner 6: GEA College -->
-  <div class="flex items-center gap-2.5 opacity-90 hover:opacity-100 transition-opacity">
-    <img src="assests/gea.png" alt="GEA College logo" class="h-6 w-auto max-w-[90px] object-contain shrink-0">
-    <span class="font-semibold text-base tracking-tight">GEA College</span>
-  </div>
+                        <div data-reveal style="--reveal-delay: 300ms;" class="flex items-center gap-2.5 opacity-90 hover:opacity-100 transition-opacity">
+                            <img src="./logos/gea.png" alt="GEA College logo" class="h-6 w-auto max-w-[90px] object-contain shrink-0">
+                            <span class="font-semibold text-base tracking-tight">GEA College</span>
+                        </div>
 
-  <!-- Partner 7: Söylenti Dergi -->
-  <div class="flex items-center gap-2.5 opacity-90 hover:opacity-100 transition-opacity">
-    <img src="assests/söylenti.png" alt="Söylenti Dergi logo" class="h-6 w-auto max-w-[90px] object-contain shrink-0">
-    <span class="font-semibold text-base tracking-tight">Söylenti Dergi</span>
-  </div>
+                        <div data-reveal style="--reveal-delay: 350ms;" class="flex items-center gap-2.5 opacity-90 hover:opacity-100 transition-opacity">
+                            <img src="./logos/söylenti.png" alt="Söylenti Dergi logo" class="h-6 w-auto max-w-[90px] object-contain shrink-0">
+                            <span class="font-semibold text-base tracking-tight">Söylenti Dergi</span>
+                        </div>
 
-  <!-- Partner 8: Dergio -->
-  <div class="flex items-center gap-2.5 opacity-90 hover:opacity-100 transition-opacity">
-    <img src="assests/dergio.png" alt="Dergio logo" class="h-6 w-auto max-w-[90px] object-contain shrink-0">
-    <span class="font-semibold text-base tracking-tight">Dergio</span>
-  </div>
-
-                                </section>
+                        <div data-reveal style="--reveal-delay: 400ms;" class="flex items-center gap-2.5 opacity-90 hover:opacity-100 transition-opacity">
+                            <img src="./logos/dergio.png" alt="Dergio logo" class="h-6 w-auto max-w-[90px] object-contain shrink-0">
+                            <span class="font-semibold text-base tracking-tight">Dergio</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
         <!-- 5. VALUE STATEMENT & 3-COLUMN SERVICE PILLARS -->
-        <section id="services-section" class="pt-20 pb-12 md:pt-28 md:pb-16 reveal-block">
+        <section id="services-section" class="pt-20 pb-12 md:pt-28 md:pb-16">
             <div class="max-w-[1280px] mx-auto px-6 md:px-12">
 
                 <!-- Two-Tone Editorial Statement -->
-                <h2 class="font-display font-medium tracking-[-0.025em] leading-[1.22] max-w-[760px]" style="font-size: clamp(1.75rem, 3.1vw, 2.55rem);">
+                <h2 data-reveal class="font-display font-medium tracking-[-0.025em] leading-[1.22] max-w-[760px]" style="font-size: clamp(1.75rem, 3.1vw, 2.55rem);">
                     <span class="text-ink">Our systems deliver a structured three-tier growth engine,</span>
                     <span class="text-muted"> ensuring you quickly elevate your brand presence and conversion rate.</span>
                 </h2>
@@ -640,7 +941,7 @@
                 <div class="mt-16 md:mt-20 grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16">
 
                     <!-- Column 1: Strategy Consulting -->
-                    <div class="space-y-4">
+                    <div data-reveal style="--reveal-delay: 60ms;" class="space-y-4">
                         <div class="w-8 h-8 flex items-center justify-start text-ink">
                             <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M3 11l18-5v12L3 13v-2z"/>
@@ -663,7 +964,7 @@
                     </div>
 
                     <!-- Column 2: Brand Blueprint -->
-                    <div class="space-y-4">
+                    <div data-reveal style="--reveal-delay: 180ms;" class="space-y-4">
                         <div class="w-8 h-8 flex items-center justify-start text-ink">
                             <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                                 <circle cx="18" cy="5" r="3"/>
@@ -689,7 +990,7 @@
                     </div>
 
                     <!-- Column 3: Channel Retainer -->
-                    <div class="space-y-4">
+                    <div data-reveal style="--reveal-delay: 300ms;" class="space-y-4">
                         <div class="w-8 h-8 flex items-center justify-start text-ink">
                             <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                                 <circle cx="12" cy="12" r="9"/>
@@ -715,92 +1016,89 @@
                 </div>
             </div>
         </section>
-<!-- FAQ SECTION -->
-<section id="faq-section" class="py-16 md:py-24 reveal-block">
-    <div class="max-w-[1280px] mx-auto px-6 md:px-12">
 
-        <div class="max-w-[640px] mb-12 md:mb-14">
-            <span class="inline-block border border-[#D4D4D4] rounded-full px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.05em] text-ink mb-4">
-                FAQ
-            </span>
-            <h2 class="font-display font-medium tracking-[-0.025em] leading-[1.22]" style="font-size: clamp(1.75rem, 3vw, 2.45rem);">
-                <span class="text-ink">Common questions</span>
-                <span class="text-muted"> before we start working together.</span>
-            </h2>
-        </div>
+        <!-- FAQ SECTION -->
+        <section id="faq-section" class="py-16 md:py-24">
+            <div class="max-w-[1280px] mx-auto px-6 md:px-12">
 
-        <div class="divide-y divide-neutral-200 border-t border-b border-neutral-200">
-
-            <!-- Item 1 -->
-            <div class="faq-item py-6">
-                <button type="button" aria-expanded="true" class="faq-trigger w-full flex items-center justify-between gap-6 text-left cursor-pointer group">
-                    <h3 class="font-display text-[1.08rem] sm:text-[1.15rem] font-medium text-ink group-hover:opacity-75 transition-opacity">
-                        Which sectors do you primarily serve?
-                    </h3>
-                    <span class="faq-icon shrink-0 w-7 h-7 rounded-full border border-neutral-200 flex items-center justify-center text-sm text-ink transition-transform duration-200">
-                        −
+                <div data-reveal class="max-w-[640px] mb-12 md:mb-14">
+                    <span class="inline-block border border-[#D4D4D4] rounded-full px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.05em] text-ink mb-4">
+                        FAQ
                     </span>
-                </button>
-                <div class="faq-panel pt-3.5 pr-10 text-sm text-mutedDark leading-[1.7] max-w-[820px]">
-                    I partner with small businesses, digital service providers, and independent creators focused on building a refined, cohesive, and professional presentation on networks like LinkedIn, Instagram, and Facebook.
+                    <h2 class="font-display font-medium tracking-[-0.025em] leading-[1.22]" style="font-size: clamp(1.75rem, 3vw, 2.45rem);">
+                        <span class="text-ink">Common questions</span>
+                        <span class="text-muted"> before we start working together.</span>
+                    </h2>
+                </div>
+
+                <div class="divide-y divide-neutral-200 border-t border-b border-neutral-200">
+
+                    <!-- Item 1 -->
+                    <div data-reveal style="--reveal-delay: 60ms;" class="faq-item is-open py-6">
+                        <button type="button" aria-expanded="true" class="faq-trigger w-full flex items-center justify-between gap-6 text-left cursor-pointer group">
+                            <h3 class="font-display text-[1.08rem] sm:text-[1.15rem] font-medium text-ink group-hover:opacity-75 transition-opacity">
+                                Which sectors do you primarily serve?
+                            </h3>
+                            <span class="faq-icon shrink-0 w-7 h-7 rounded-full border border-neutral-200 flex items-center justify-center text-sm text-ink transition-transform duration-200">
+                                −
+                            </span>
+                        </button>
+                        <div class="faq-panel-wrap">
+                            <div class="faq-panel-inner">
+                                <div class="pt-3.5 pr-10 text-sm text-mutedDark leading-[1.7] max-w-[820px]">
+                                    I partner with small businesses, digital service providers, and independent creators focused on building a refined, cohesive, and professional presentation on networks like LinkedIn, Instagram, and Facebook.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div data-reveal style="--reveal-delay: 140ms;" class="faq-item py-6">
+                        <button type="button" aria-expanded="false" class="faq-trigger w-full flex items-center justify-between gap-6 text-left cursor-pointer group">
+                            <h3 class="font-display text-[1.08rem] sm:text-[1.15rem] font-medium text-ink group-hover:opacity-75 transition-opacity">
+                                Am I locked into a long-term contract for monthly management?
+                            </h3>
+                            <span class="faq-icon shrink-0 w-7 h-7 rounded-full border border-neutral-200 flex items-center justify-center text-sm text-ink transition-transform duration-200">
+                                +
+                            </span>
+                        </button>
+                        <div class="faq-panel-wrap">
+                            <div class="faq-panel-inner">
+                                <div class="pt-3.5 pr-10 text-sm text-mutedDark leading-[1.7] max-w-[820px]">
+                                    No. My Full-Service Management track functions as a flexible, month-to-month retainer. You are free to adjust, pause, or terminate your services at any point before your next automated billing cycle begins.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div data-reveal style="--reveal-delay: 220ms;" class="faq-item py-6">
+                        <button type="button" aria-expanded="false" class="faq-trigger w-full flex items-center justify-between gap-6 text-left cursor-pointer group">
+                            <h3 class="font-display text-[1.08rem] sm:text-[1.15rem] font-medium text-ink group-hover:opacity-75 transition-opacity">
+                                What are the first steps to get started?
+                            </h3>
+                            <span class="faq-icon shrink-0 w-7 h-7 rounded-full border border-neutral-200 flex items-center justify-center text-sm text-ink transition-transform duration-200">
+                                +
+                            </span>
+                        </button>
+                        <div class="faq-panel-wrap">
+                            <div class="faq-panel-inner">
+                                <div class="pt-3.5 pr-10 text-sm text-mutedDark leading-[1.7] max-w-[820px]">
+                                    Simply choose any of the call-to-action choices listed above to book a consultation or reserve a project track. For full-service monthly arrangements, I highly recommend starting with a brief discovery call to verify that our strategic objectives are aligned.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
             </div>
+        </section>
 
-            <!-- Item 2 -->
-            <div class="faq-item py-6">
-                <button type="button" aria-expanded="false" class="faq-trigger w-full flex items-center justify-between gap-6 text-left cursor-pointer group">
-                    <h3 class="font-display text-[1.08rem] sm:text-[1.15rem] font-medium text-ink group-hover:opacity-75 transition-opacity">
-                        Am I locked into a long-term contract for monthly management?
-                    </h3>
-                    <span class="faq-icon shrink-0 w-7 h-7 rounded-full border border-neutral-200 flex items-center justify-center text-sm text-ink transition-transform duration-200">
-                        +
-                    </span>
-                </button>
-                <div class="faq-panel hidden pt-3.5 pr-10 text-sm text-mutedDark leading-[1.7] max-w-[820px]">
-                    No. My Full-Service Management track functions as a flexible, month-to-month retainer. You are free to adjust, pause, or terminate your services at any point before your next automated billing cycle begins.
-                </div>
-            </div>
-
-            <!-- Item 3 -->
-            <div class="faq-item py-6">
-                <button type="button" aria-expanded="false" class="faq-trigger w-full flex items-center justify-between gap-6 text-left cursor-pointer group">
-                    <h3 class="font-display text-[1.08rem] sm:text-[1.15rem] font-medium text-ink group-hover:opacity-75 transition-opacity">
-                        What are the first steps to get started?
-                    </h3>
-                    <span class="faq-icon shrink-0 w-7 h-7 rounded-full border border-neutral-200 flex items-center justify-center text-sm text-ink transition-transform duration-200">
-                        +
-                    </span>
-                </button>
-                <div class="faq-panel hidden pt-3.5 pr-10 text-sm text-mutedDark leading-[1.7] max-w-[820px]">
-                    Simply choose any of the call-to-action choices listed above to book a consultation or reserve a project track. For full-service monthly arrangements, I highly recommend starting with a brief discovery call to verify that our strategic objectives are aligned.
-                </div>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-<script>
-    (function () {
-        document.querySelectorAll('#faq-section .faq-trigger').forEach(btn => {
-            btn.addEventListener('click', () => {
-                const expanded = btn.getAttribute('aria-expanded') === 'true';
-                const item = btn.closest('.faq-item');
-                const panel = item ? item.querySelector('.faq-panel') : null;
-                const icon = btn.querySelector('.faq-icon');
-
-                btn.setAttribute('aria-expanded', String(!expanded));
-                if (panel) panel.classList.toggle('hidden', expanded);
-                if (icon) icon.textContent = expanded ? '+' : '−';
-            });
-        });
-    })();
-</script>
         <!-- 6. IRIDESCENT RIBBON / LIGHT-WAVE VISUAL BREAK -->
         <section class="py-6 md:py-10" aria-hidden="true">
             <div class="max-w-[1280px] mx-auto px-6 md:px-12">
-                <div class="prism-ribbon-stage">
-                    <svg class="w-full max-w-[960px] h-full" viewBox="0 0 1000 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <div data-reveal="scale" class="prism-ribbon-stage">
+                    <svg data-parallax="22" class="w-full max-w-[960px] h-full" viewBox="0 0 1000 360" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <defs>
                             <filter id="prismBlur" x="-20%" y="-20%" width="140%" height="140%">
                                 <feGaussianBlur stdDeviation="20"/>
@@ -832,17 +1130,17 @@
         </section>
 
         <!-- 7. RECENT WORK (2x2 CASE STUDY SHOWCASE GRID) -->
-        <section id="work-section" class="py-16 md:py-24 reveal-block">
+        <section id="work-section" class="py-16 md:py-24">
             <div class="max-w-[1280px] mx-auto px-6 md:px-12">
 
-                <h2 class="font-display text-[2rem] sm:text-[2.45rem] font-semibold tracking-[-0.03em] text-ink text-center mb-14 md:mb-16">
+                <h2 data-reveal class="font-display text-[2rem] sm:text-[2.45rem] font-semibold tracking-[-0.03em] text-ink text-center mb-14 md:mb-16">
                     Recent Work
                 </h2>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-12">
 
-                    <!-- Card 1: LavLife Awareness Campaign (Royal-Indigo & Sunset-Coral 3D Orbital Waves) -->
-                    <article class="work-card group cursor-pointer" data-open-case="lavlife">
+                    <!-- Card 1 -->
+                    <article data-reveal="scale" style="--reveal-delay: 60ms;" class="work-card group cursor-pointer" data-open-case="lavlife">
                         <div class="rounded-[16px] overflow-hidden aspect-[16/11] bg-[#2D1B69] relative">
                             <svg class="work-card-media w-full h-full object-cover" viewBox="0 0 800 550" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <defs>
@@ -876,8 +1174,8 @@
                         </div>
                     </article>
 
-                    <!-- Card 2: VIP Retention & CRM Engine (Monochrome Silver-Slate Sculptural Form) -->
-                    <article class="work-card group cursor-pointer" data-open-case="crm">
+                    <!-- Card 2 -->
+                    <article data-reveal="scale" style="--reveal-delay: 180ms;" class="work-card group cursor-pointer" data-open-case="crm">
                         <div class="rounded-[16px] overflow-hidden aspect-[16/11] bg-[#E8E9EC] relative">
                             <svg class="work-card-media w-full h-full object-cover" viewBox="0 0 800 550" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <defs>
@@ -911,8 +1209,8 @@
                         </div>
                     </article>
 
-                    <!-- Card 3: Automated SEO & Content Pipeline (Warm Tangerine-Amber Folded Silk Ribbons) -->
-                    <article class="work-card group cursor-pointer" data-open-case="seo">
+                    <!-- Card 3 -->
+                    <article data-reveal="scale" style="--reveal-delay: 80ms;" class="work-card group cursor-pointer" data-open-case="seo">
                         <div class="rounded-[16px] overflow-hidden aspect-[16/11] bg-[#DCE8EE] relative">
                             <svg class="work-card-media w-full h-full object-cover" viewBox="0 0 800 550" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <defs>
@@ -946,8 +1244,8 @@
                         </div>
                     </article>
 
-                    <!-- Card 4: Performance Ads ROAS Scaling (Glossy Obsidian-Crimson Liquid Glass Curves) -->
-                    <article class="work-card group cursor-pointer" data-open-case="ads">
+                    <!-- Card 4 -->
+                    <article data-reveal="scale" style="--reveal-delay: 200ms;" class="work-card group cursor-pointer" data-open-case="ads">
                         <div class="rounded-[16px] overflow-hidden aspect-[16/11] bg-[#0B090A] relative">
                             <svg class="work-card-media w-full h-full object-cover" viewBox="0 0 800 550" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <defs>
@@ -984,7 +1282,7 @@
                 </div>
 
                 <!-- Centered Dark Rectangular CTA Button -->
-                <div class="mt-14 md:mt-16 flex justify-center">
+                <div data-reveal style="--reveal-delay: 120ms;" class="mt-14 md:mt-16 flex justify-center">
                     <a href="#work" data-route="work" class="btn-rect-dark">
                         <span>View all work</span>
                         <span aria-hidden="true" class="text-xs leading-none">↗</span>
@@ -994,21 +1292,18 @@
         </section>
 
         <!-- 8. DARK ROUNDED TESTIMONIAL BANNER CARD -->
-        <section class="py-10 md:py-14 reveal-block">
+        <section class="py-10 md:py-14">
             <div class="max-w-[1280px] mx-auto px-6 md:px-12">
-                <div class="relative rounded-[14px] bg-cardDark text-white px-7 py-16 sm:px-14 sm:py-20 md:py-5 text-center overflow-hidden">
+                <div data-reveal="scale" class="relative rounded-[14px] bg-cardDark text-white px-7 py-16 sm:px-14 sm:py-20 md:py-16 text-center overflow-hidden">
 
-                    <!-- Top White Brand / Client Review Mark -->
                     <div id="testimonial-brand" class="font-display font-bold text-xl sm:text-2xl tracking-tight text-white mb-7">
                         Client Review
                     </div>
 
-                    <!-- Centered Large Quote -->
-                    <blockquote id="testimonial-quote" class="font-display font-medium tracking-[-0.02em] leading-[1.38] text-white max-w-[1000px] mx-auto" style="font-size: clamp(1.3rem, 2.35vw, 1.92rem);">
+                    <blockquote id="testimonial-quote" class="font-display font-medium tracking-[-0.02em] leading-[1.38] text-white max-w-[1000px] mx-auto transition-opacity duration-300" style="font-size: clamp(1.3rem, 2.35vw, 1.92rem);">
                         “Working with Doruk transformed how we structure our Instagram funnel and paid campaigns—every decision is backed by clean data and sharp creative.”
                     </blockquote>
 
-                    <!-- Thin Horizontal Divider & Author Caption -->
                     <div class="mt-9 flex flex-col items-center">
                         <span class="w-9 h-[1px] bg-white/30 block mb-4"></span>
                         <cite id="testimonial-author" class="not-italic text-xs sm:text-[13px] font-medium text-white/80">
@@ -1016,7 +1311,6 @@
                         </cite>
                     </div>
 
-                    <!-- Subtle Interactive Dots to Cycle Verified Reviews -->
                     <div class="mt-7 flex items-center justify-center gap-2" role="tablist" aria-label="Testimonials">
                         <button type="button" data-testimonial-idx="0" aria-label="Review 1" class="testimonial-dot w-2 h-2 rounded-full bg-white transition-opacity cursor-pointer"></button>
                         <button type="button" data-testimonial-idx="1" aria-label="Review 2" class="testimonial-dot w-2 h-2 rounded-full bg-white/30 hover:bg-white/60 transition-opacity cursor-pointer"></button>
@@ -1027,30 +1321,30 @@
         </section>
 
         <!-- 9. OUTLINED HOLLOW-STROKE METRICS SECTION -->
-        <section class="py-20 md:py-28 reveal-block">
+        <section class="py-20 md:py-28">
             <div class="max-w-[1280px] mx-auto px-6 md:px-12">
 
-                <h2 class="font-display font-medium tracking-[-0.025em] leading-[1.25] max-w-[560px]" style="font-size: clamp(1.5rem, 2.55vw, 2.15rem);">
+                <h2 data-reveal class="font-display font-medium tracking-[-0.025em] leading-[1.25] max-w-[560px]" style="font-size: clamp(1.5rem, 2.55vw, 2.15rem);">
                     <span class="text-ink">We've crunched the numbers and have some</span>
                     <span class="text-muted"> impressive figures you'll want to consider.</span>
                 </h2>
 
                 <div class="mt-14 md:mt-16 grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16">
                     <!-- Metric 1 -->
-                    <div class="metric-item">
-                        <div class="hollow-metric" style="font-size: clamp(3.65rem, 6.4vw, 5.4rem);">+40%</div>
+                    <div data-reveal style="--reveal-delay: 80ms;" class="metric-item">
+                        <div class="hollow-metric" data-count-target="40" data-count-prefix="+" data-count-suffix="%" style="font-size: clamp(3.65rem, 6.4vw, 5.4rem);">+40%</div>
                         <p class="mt-3 text-[13px] font-medium text-mutedDark">Organic referral traffic growth</p>
                     </div>
 
                     <!-- Metric 2 -->
-                    <div class="metric-item">
-                        <div class="hollow-metric" style="font-size: clamp(3.65rem, 6.4vw, 5.4rem);">-65%</div>
+                    <div data-reveal style="--reveal-delay: 200ms;" class="metric-item">
+                        <div class="hollow-metric" data-count-target="65" data-count-prefix="-" data-count-suffix="%" style="font-size: clamp(3.65rem, 6.4vw, 5.4rem);">-65%</div>
                         <p class="mt-3 text-[13px] font-medium text-mutedDark">Content production turnaround</p>
                     </div>
 
                     <!-- Metric 3 -->
-                    <div class="metric-item">
-                        <div class="hollow-metric" style="font-size: clamp(3.65rem, 6.4vw, 5.4rem);">$100K+</div>
+                    <div data-reveal style="--reveal-delay: 320ms;" class="metric-item">
+                        <div class="hollow-metric" data-count-target="100" data-count-prefix="$" data-count-suffix="K+" style="font-size: clamp(3.65rem, 6.4vw, 5.4rem);">$100K+</div>
                         <p class="mt-3 text-[13px] font-medium text-mutedDark">Monthly campaign budgets managed</p>
                     </div>
                 </div>
@@ -1058,12 +1352,12 @@
         </section>
 
         <!-- 10. SPLIT FEATURE SHOWCASE WITH FLOATING iPHONE MOCKUP -->
-        <section id="blueprints-section" class="pt-8 pb-20 md:pt-12 md:pb-28 reveal-block">
+        <section id="blueprints-section" class="pt-6 pb-12 md:pt-10 md:pb-16">
             <div class="max-w-[1280px] mx-auto px-6 md:px-12">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-10 items-center">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
 
                     <!-- Left Column -->
-                    <div class="lg:col-span-6 space-y-8">
+                    <div data-reveal="left" class="lg:col-span-6 space-y-8">
                         <h2 class="font-display font-medium tracking-[-0.025em] leading-[1.28] max-w-[460px]" style="font-size: clamp(1.5rem, 2.55vw, 2.15rem);">
                             <span class="text-ink">Explore our Instagram &amp; growth blueprints</span>
                             <span class="text-muted"> and deploy proven systems across your channels anytime.</span>
@@ -1097,69 +1391,86 @@
                         </div>
                     </div>
 
-                    <!-- Right Column: Realistic Floating iPhone 15/16 Pro Frame with Bottom Fade Mask -->
-                    <div class="lg:col-span-6 flex justify-center lg:justify-end">
-                        <div class="iphone-fade-wrapper pt-2 px-4">
-                            <div class="w-[295px] sm:w-[325px] bg-white border-[6px] border-[#141414] rounded-[46px] p-4 shadow-[0_28px_70px_-24px_rgba(0,0,0,0.2)]">
-                                <!-- Dynamic Island Pill -->
-                                <div class="w-24 h-5 bg-[#141414] rounded-full mx-auto mb-5"></div>
+                    <!-- Right Column: Interactive Recent Work Reels Phone with Bottom Fade Mask -->
+                    <div data-reveal="right" style="--reveal-delay: 140ms;" class="lg:col-span-6 flex justify-center lg:justify-end">
+                        <div class="dp-reels">
+                            <div class="dp-phone-fade">
+                                <div class="dp-phone">
+                                    <div class="dp-notch"></div>
+                                    <p class="dp-domain">digitalpractises.com</p>
 
-                                <!-- Mini App Top Bar -->
-                                <div class="flex items-center justify-between px-2 mb-5">
-                                    <svg class="w-4 h-4 text-ink" viewBox="0 0 36 36" fill="none">
-                                        <path d="M6 7L18 15.5L30 7V28.5L23.5 23.5V16.8L18 20.8L12.5 16.8V23.5L6 28.5V7Z" stroke="#111111" stroke-width="2.4" stroke-linejoin="round"/>
-                                    </svg>
-                                    <span class="text-[11px] font-semibold text-ink tracking-tight">digitalpractises.com</span>
-                                    <svg class="w-4 h-4 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-                                        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-                                    </svg>
+                                    <h2 class="dp-title">Recent Work</h2>
+                                    <div class="dp-track" id="dpTrack"></div>
+                                    <div class="dp-caption"><span id="dpCap"></span><span id="dpTag"></span></div>
+                                    <div class="dp-dots" id="dpDots"></div>
                                 </div>
-
-                                <!-- Mini Luminous Gradient Orb -->
-                                <div class="iridescent-orb w-28 h-28 mx-auto my-4"></div>
-
-                                <!-- Mini Recent Work Section Inside Phone -->
-                                <div class="mt-5 px-1">
-                                    <div class="text-center font-display font-semibold text-base text-ink mb-3">
-                                        Recent Work
-                                    </div>
-                                    <button type="button" data-open-case="lavlife" class="w-full text-left group cursor-pointer">
-                                        <div class="rounded-[14px] overflow-hidden aspect-[16/10] bg-gradient-to-br from-[#2B1B72] via-[#8F48C8] to-[#FF9B71] flex items-center justify-center relative">
-                                            <span class="w-10 h-10 rounded-full bg-white/30 backdrop-blur-xs flex items-center justify-center text-white group-hover:scale-110 transition-transform">
-                                                <svg class="w-4 h-4 ml-0.5" viewBox="0 0 24 24" fill="currentColor">
-                                                    <polygon points="6 4 20 12 6 20 6 4"/>
-                                                </svg>
-                                            </span>
-                                        </div>
-                                        <div class="mt-2.5 flex items-center justify-between text-[11px]">
-                                            <span class="font-semibold text-ink">Instagram Growth System</span>
-                                            <span class="text-muted">2026 Kit</span>
-                                        </div>
-                                    </button>
-                                </div>
-
-                                <div class="h-14"></div>
                             </div>
                         </div>
-                    </div>
 
+                        <style>
+                        .dp-reels{display:flex;justify-content:center;padding:0 16px;font-family:inherit;background:transparent}
+                        .dp-phone-fade{
+                          padding:4px 20px 16px;
+                          -webkit-mask-image:linear-gradient(to bottom, #000 0%, #000 84%, rgba(0,0,0,0.45) 93%, transparent 100%);
+                          mask-image:linear-gradient(to bottom, #000 0%, #000 84%, rgba(0,0,0,0.45) 93%, transparent 100%);
+                        }
+                        .dp-phone{width:340px;max-width:100%;box-sizing:border-box;border:6px solid #141414;border-radius:46px;background:#000000;padding:16px 16px 38px;box-shadow:0 28px 70px -24px rgba(0,0,0,.2)}
+                        .dp-notch{margin:0 auto;height:20px;width:96px;border-radius:99px;background:#141414}
+                        .dp-domain{margin:14px 0 0;text-align:center;font-size:12px;font-weight:600;color:#111}
+                        .dp-title{margin:10px 0 0;text-align:center;font-size:17px;font-weight:600;color:#ffffff}
+                        .dp-track{margin-top:12px;height:445px;overflow-y:auto;scroll-snap-type:y mandatory;border-radius:16px;scrollbar-width:none}
+                        .dp-track::-webkit-scrollbar{display:none}
+                        .dp-slide{height:445px;scroll-snap-align:start;scroll-snap-stop:always}
+                        .dp-media{position:relative;height:412px;overflow:hidden;border-radius:12px;background:#eee}
+                        .dp-media video,.dp-media img{width:100%;height:100%;object-fit:cover;display:block}
+                        .dp-hit{position:absolute;inset:0;background:none;border:0;cursor:pointer}
+                        .dp-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center;pointer-events:none}
+                        .dp-mute{position:absolute;right:12px;bottom:14px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;cursor:pointer;font-size:15px}
+                        .dp-bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(0,0,0,.15)}
+                        .dp-bar div{height:100%;width:0;background:#9d79bc}
+                        .dp-link{display:block;margin-top:6px;text-align:center;font-size:12px;font-weight:500;color:#111;text-decoration:none}
+                        .dp-link:hover{text-decoration:underline}
+                        .dp-caption{margin-top:8px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:11.5px;line-height:1.35;color:#ffffff}
+                        #dpCap{flex:1;min-width:0}
+                        #dpTag{flex-shrink:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+                        .dp-dots{margin-top:6px;display:flex;justify-content:center;gap:6px}
+                        .dp-dots button{width:28px;height:28px;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
+                        .dp-dots span{height:7px;width:7px;border-radius:99px;background:#d4d4d8;transition:all .2s}
+                        .dp-dots button[aria-pressed=true] span{width:22px;background:#9d79bc}
+                        #dynamic-view-container .article-content-section a { color: #FFFFFF !important; text-decoration-color: #9d79bc !important; } #dynamic-view-container .article-content-section a:hover { color: #D6BCEB !important; }
+                        /* Transparent background and no border on inner article CTA boxes */
+#dynamic-view-container .article-content-section div[style*="background-color"] {
+    background-color: transparent !important;
+    border-color: transparent !important;
+}
+#trusted-strip span.rounded-full { background-color: #ffffff !important; }
+/* Contact view form card, inputs, and placeholders */
+#dynamic-view-container form { background-color: #0D0D0F !important; border: 1px solid rgba(255, 255, 255, 0.14) !important; color: #FFFFFF !important; }
+#dynamic-view-container form input, #dynamic-view-container form textarea, #dynamic-view-container form select { background-color: #050505 !important; border-color: rgba(255, 255, 255, 0.18) !important; color: #FFFFFF !important; }
+#dynamic-view-container form input::placeholder, #dynamic-view-container form textarea::placeholder { color: rgba(255, 255, 255, 0.45) !important; }
+#dynamic-view-container form input:focus, #dynamic-view-container form textarea:focus { border-color: #ffffff !important; outline: none !important; }
+                        /* Hero scroll mouse indicator */
+#hero-section .animate-bounce, #hero-section [class*="rounded-full"][class*="border"] { border-color: #ffffff !important; color: #ffffff !important; }
+#hero-section .animate-bounce span, #hero-section [class*="rounded-full"][class*="border"] span { background-color: #ffffff !important; }
+#hero-section svg rect, #hero-section svg path, #hero-section svg line { stroke: #ffffff !important; }
+                        </style>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- 11. FROM BLOG SECTION (3-COLUMN EDITORIAL CARDS + FULL 5 ARTICLES ACCESS) -->
-        <section id="blog-section" class="py-16 md:py-24 reveal-block">
+        <!-- 11. FROM BLOG SECTION (3-COLUMN CASCADING EDITORIAL CARDS) -->
+        <section id="blog-section" class="pt-10 pb-16 md:pt-14 md:pb-24">
             <div class="max-w-[1280px] mx-auto px-6 md:px-12">
 
-                <h2 class="font-display text-[2rem] sm:text-[2.45rem] font-semibold tracking-[-0.03em] text-ink text-center mb-14 md:mb-16">
+                <h2 data-reveal class="font-display text-[2rem] sm:text-[2.45rem] font-semibold tracking-[-0.03em] text-ink text-center mb-14 md:mb-16">
                     From Blog
                 </h2>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
 
                     <!-- Blog Card 1 -->
-                    <article class="group flex flex-col">
+                    <article data-reveal="scale" style="--reveal-delay: 60ms;" class="group flex flex-col">
                         <a href="#article/local-services-growth" data-route="article/local-services-growth" class="block">
                             <div class="rounded-[12px] overflow-hidden aspect-[16/10] bg-[#F2F2F3] mb-5">
                                 <svg class="work-card-media w-full h-full object-cover" viewBox="0 0 600 375" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1184,7 +1495,7 @@
                     </article>
 
                     <!-- Blog Card 2 -->
-                    <article class="group flex flex-col">
+                    <article data-reveal="scale" style="--reveal-delay: 180ms;" class="group flex flex-col">
                         <a href="#article/instagram-bio-architecture" data-route="article/instagram-bio-architecture" class="block">
                             <div class="rounded-[12px] overflow-hidden aspect-[16/10] bg-[#ECEAE6] mb-5">
                                 <svg class="work-card-media w-full h-full object-cover" viewBox="0 0 600 375" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1212,7 +1523,7 @@
                     </article>
 
                     <!-- Blog Card 3 -->
-                    <article class="group flex flex-col">
+                    <article data-reveal="scale" style="--reveal-delay: 300ms;" class="group flex flex-col">
                         <a href="#article/automated-seo-workflows" data-route="article/automated-seo-workflows" class="block">
                             <div class="rounded-[12px] overflow-hidden aspect-[16/10] bg-[#E8ECEF] mb-5">
                                 <svg class="work-card-media w-full h-full object-cover" viewBox="0 0 600 375" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1242,7 +1553,7 @@
                 </div>
 
                 <!-- View All 5 Articles Link -->
-                <div class="mt-12 flex justify-center">
+                <div data-reveal style="--reveal-delay: 120ms;" class="mt-12 flex justify-center">
                     <a href="#blog" data-route="blog" class="inline-flex items-center gap-2 text-sm font-medium text-ink border-b border-ink pb-1 hover:opacity-65 transition-opacity">
                         <span>View all articles (5)</span>
                         <span aria-hidden="true">→</span>
@@ -1257,9 +1568,7 @@
     <!-- HASH-ROUTED SECONDARY VIEWS: BLOG ARCHIVE, FULL ARTICLES, WORK & LEGAL-->
     <!-- ===================================================================== -->
     <section id="view-dynamic" data-page-view="dynamic" class="hidden relative z-10 pt-32 pb-24">
-        <div class="max-w-[960px] mx-auto px-6 md:px-12" id="dynamic-view-container">
-            <!-- Populated cleanly via JS hash router -->
-        </div>
+        <div class="max-w-[960px] mx-auto px-6 md:px-12" id="dynamic-view-container"></div>
     </section>
 
     <!-- ===================================================================== -->
@@ -1267,7 +1576,6 @@
     <!-- ===================================================================== -->
     <footer class="relative z-10 bg-pitch text-white overflow-hidden">
 
-        <!-- Subtle Dark Vertical Architectural Grid Lines -->
         <div class="footer-grid-overlay" aria-hidden="true">
             <div class="footer-grid-inner">
                 <div class="footer-grid-col"></div>
@@ -1288,7 +1596,7 @@
         <div class="relative z-10 max-w-[1280px] mx-auto px-6 md:px-12 pt-24 pb-12 md:pt-32 md:pb-14">
 
             <!-- Giant Centered Display Headline + White Rectangular Button -->
-            <div class="text-center">
+            <div data-reveal class="text-center">
                 <h2 class="font-display font-semibold text-white tracking-[-0.04em] leading-[0.95]" style="font-size: clamp(4.1rem, 11.2vw, 9.5rem);">
                     Let's talk
                 </h2>
@@ -1301,7 +1609,7 @@
             </div>
 
             <!-- Lower Footer Columns -->
-            <div class="mt-24 md:mt-28 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8">
+            <div data-reveal style="--reveal-delay: 140ms;" class="mt-24 md:mt-28 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8">
 
                 <!-- Left Side: SERVICES & HUBS -->
                 <div class="lg:col-span-8 space-y-6">
@@ -1375,12 +1683,11 @@
 
     <!-- ===================================================================== -->
     <!-- CASE STUDY DETAIL MODAL                                               -->
-    <!-- ===================================================================== -->
-    <div id="case-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="w-full max-w-xl bg-white rounded-[16px] border border-neutral-200 shadow-2xl overflow-hidden">
-            <div class="px-6 py-4 border-b border-neutral-100 flex items-center justify-between">
-                <span id="case-modal-tag" class="text-[11px] font-semibold uppercase tracking-widest text-mutedDark">CASE STUDY</span>
-                <button type="button" id="close-case-modal" aria-label="Close modal" class="w-8 h-8 rounded-full border border-neutral-200 flex items-center justify-center text-ink hover:bg-neutral-100 cursor-pointer">
+    <div id="case-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="w-full max-w-xl bg-[#0D0D0F] rounded-[16px] border border-white/15 shadow-2xl overflow-hidden text-white">
+            <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between">
+                <span id="case-modal-tag" class="text-[11px] font-semibold uppercase tracking-widest text-[#9d79bc]">CASE STUDY</span>
+                <button type="button" id="close-case-modal" aria-label="Close modal" class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-white/10 cursor-pointer">
                     ✕
                 </button>
             </div>
@@ -1389,9 +1696,460 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- CLIENT-SIDE DATA, HASH ROUTER & INTERACTIONS                          -->
+    <!-- CHOREOGRAPHED ENTRANCE, HERO ROTATOR, WAVE MESH, REELS & ROUTER       -->
     <!-- ===================================================================== -->
     <script>
+        // 0. Hero Staggered Entrance Trigger
+        (function () {
+            function activateEntrance() {
+                requestAnimationFrame(function () {
+                    requestAnimationFrame(function () {
+                        document.body.classList.add('is-loaded');
+                    });
+                });
+            }
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', activateEntrance);
+            } else {
+                activateEntrance();
+            }
+        })();
+
+        // 0A. Hero Rotating Word ("growth" -> "content" -> "strategy" -> "brand")
+        (function () {
+            var slot = document.getElementById('heroRotatorSlot');
+            if (!slot) return;
+            var words = Array.prototype.slice.call(slot.querySelectorAll('.hero-rotator-word'));
+            if (words.length <= 1) return;
+
+            var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var current = 0;
+
+            function syncWidth(idx) {
+                var w = words[idx].offsetWidth;
+                if (w > 0) slot.style.width = w + 'px';
+            }
+
+            syncWidth(0);
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(function () { syncWidth(current); });
+            }
+            window.addEventListener('resize', function () { syncWidth(current); }, { passive: true });
+
+            if (reduced) return;
+
+            setInterval(function () {
+                if (document.hidden) return;
+                var prev = current;
+                current = (current + 1) % words.length;
+
+                words[prev].classList.remove('is-active');
+                words[prev].classList.add('is-leaving');
+
+                words[current].classList.remove('is-leaving');
+                words[current].classList.add('is-active');
+                syncWidth(current);
+
+                setTimeout(function () {
+                    words[prev].classList.remove('is-leaving');
+                }, 580);
+            }, 2400);
+        })();
+
+        // 0A-2. Lightweight Flowing #9d79bc Wave Mesh in Hero Background (Pauses When Offscreen)
+        (function () {
+            var canvas = document.getElementById('hero-wave-canvas');
+            var hero = document.getElementById('hero-section');
+            if (!canvas || !hero) return;
+            var ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var width = 0;
+            var height = 0;
+            var dpr = 1;
+            var mouseY = 0.5;
+            var targetMouseY = 0.5;
+            var isHeroVisible = true;
+            var animId = null;
+
+            function resize() {
+                var rect = hero.getBoundingClientRect();
+                dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+                width = Math.max(1, rect.width);
+                height = Math.max(1, rect.height);
+                canvas.width = Math.floor(width * dpr);
+                canvas.height = Math.floor(height * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            hero.addEventListener('mousemove', function (e) {
+                var rect = hero.getBoundingClientRect();
+                targetMouseY = Math.max(0, Math.min(1, (e.clientY - rect.top) / Math.max(1, rect.height)));
+            }, { passive: true });
+
+            hero.addEventListener('mouseleave', function () {
+                targetMouseY = 0.5;
+            }, { passive: true });
+
+            function drawFrame(t) {
+                mouseY += (targetMouseY - mouseY) * 0.05;
+                ctx.clearRect(0, 0, width, height);
+
+                var time = t * 0.0007;
+                var lineCount = 16;
+                var stepX = Math.max(24, Math.floor(width / 44));
+
+                for (var i = 0; i < lineCount; i++) {
+                    var norm = i / (lineCount - 1);
+                    var centerDist = 1 - Math.abs(norm - 0.5) * 2;
+                    var alpha = 0.07 + centerDist * 0.25;
+
+                    ctx.beginPath();
+                    ctx.strokeStyle = 'rgba(157, 121, 188, ' + alpha.toFixed(3) + ')';
+                    ctx.lineWidth = 1 + centerDist * 0.5;
+
+                    var baseY = height * (0.28 + norm * 0.54) + (mouseY - 0.5) * 24 * centerDist;
+                    var phase = norm * 2.6;
+
+                    for (var x = -20; x <= width + 24; x += stepX) {
+                        var nx = x / Math.max(1, width);
+                        var envelope = Math.sin(nx * Math.PI);
+                        var wave1 = Math.sin(nx * 4.4 - time + phase) * (25 + norm * 22);
+                        var wave2 = Math.cos(nx * 2.3 + time * 0.85 - phase * 0.7) * 16;
+                        var slope = (0.5 - nx) * height * 0.14;
+                        var y = baseY + slope + (wave1 + wave2) * (0.45 + envelope * 0.65);
+
+                        if (x === -20) {
+                            ctx.moveTo(x, y);
+                        } else {
+                            ctx.lineTo(x, y);
+                        }
+                    }
+                    ctx.stroke();
+                }
+            }
+
+            function loop(t) {
+                if (isHeroVisible && !document.hidden) {
+                    drawFrame(t);
+                }
+                animId = requestAnimationFrame(loop);
+            }
+
+            resize();
+            window.addEventListener('resize', function () {
+                resize();
+                if (reduced) drawFrame(1200);
+            }, { passive: true });
+
+            if ('IntersectionObserver' in window) {
+                var heroObs = new IntersectionObserver(function (entries) {
+                    isHeroVisible = entries[0].isIntersecting;
+                }, { threshold: 0 });
+                heroObs.observe(hero);
+            }
+
+            if (reduced) {
+                drawFrame(1200);
+            } else {
+                animId = requestAnimationFrame(loop);
+            }
+        })();
+
+        // 0B. Hero DP Centerpiece Subtle 3D Tilt
+        (function () {
+            var card = document.getElementById('dpCard');
+            if (!card) return;
+            var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (reduced) return;
+
+            card.addEventListener('mousemove', function (e) {
+                var rect = card.getBoundingClientRect();
+                var x = e.clientX - rect.left;
+                var y = e.clientY - rect.top;
+                var rotateY = ((x / rect.width) - 0.5) * 10;
+                var rotateX = (0.5 - (y / rect.height)) * 10;
+                card.style.transform = 'rotateX(' + rotateX.toFixed(2) + 'deg) rotateY(' + rotateY.toFixed(2) + 'deg)';
+            });
+
+            card.addEventListener('mouseleave', function () {
+                card.style.transform = 'rotateX(0deg) rotateY(0deg)';
+            });
+        })();
+
+        // 0C. Scroll-Triggered Reveals, Animated Metric Counters & Smooth Parallax
+        (function () {
+            var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            function animateCounter(el) {
+                if (el.dataset.counted === 'true') return;
+                el.dataset.counted = 'true';
+
+                var target = parseFloat(el.dataset.countTarget || '0');
+                var prefix = el.dataset.countPrefix || '';
+                var suffix = el.dataset.countSuffix || '';
+                if (reduced || !target) {
+                    el.textContent = prefix + target + suffix;
+                    return;
+                }
+
+                var duration = 1350;
+                var start = performance.now();
+
+                function tick(now) {
+                    var elapsed = now - start;
+                    var progress = Math.min(1, elapsed / duration);
+                    var eased = 1 - Math.pow(1 - progress, 4);
+                    var current = Math.round(eased * target);
+                    el.textContent = prefix + current + suffix;
+                    if (progress < 1) {
+                        requestAnimationFrame(tick);
+                    } else {
+                        el.textContent = prefix + target + suffix;
+                    }
+                }
+
+                requestAnimationFrame(tick);
+            }
+
+            var revealEls = document.querySelectorAll('[data-reveal]');
+            if ('IntersectionObserver' in window && !reduced) {
+                var observer = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (!entry.isIntersecting) return;
+                        var el = entry.target;
+                        el.classList.add('is-revealed');
+
+                        var counter = el.querySelector('[data-count-target]');
+                        if (counter) animateCounter(counter);
+
+                        observer.unobserve(el);
+                    });
+                }, {
+                    threshold: 0.1,
+                    rootMargin: '0px 0px -30px 0px'
+                });
+
+                revealEls.forEach(function (el) {
+                    observer.observe(el);
+                });
+            } else {
+                revealEls.forEach(function (el) {
+                    el.classList.add('is-revealed');
+                    var counter = el.querySelector('[data-count-target]');
+                    if (counter) animateCounter(counter);
+                });
+            }
+
+            var progressBar = document.getElementById('scroll-progress-bar');
+            var parallaxEls = Array.prototype.slice.call(document.querySelectorAll('[data-parallax]'));
+            var ticking = false;
+
+            function updateScrollEffects() {
+                ticking = false;
+                var scrollTop = window.scrollY || window.pageYOffset;
+                var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+
+                if (progressBar && docHeight > 0) {
+                    var pct = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
+                    progressBar.style.width = pct.toFixed(2) + '%';
+                }
+
+                if (reduced) return;
+                var vh = window.innerHeight || 1;
+                parallaxEls.forEach(function (el) {
+                    var speed = parseFloat(el.dataset.parallax || '0');
+                    var rect = el.getBoundingClientRect();
+                    if (rect.bottom < -120 || rect.top > vh + 120) return;
+                    var centerProgress = ((rect.top + rect.height / 2) - vh / 2) / vh;
+                    var offset = centerProgress * speed;
+                    el.style.transform = 'translate3d(0, ' + offset.toFixed(2) + 'px, 0)';
+                });
+            }
+
+            window.addEventListener('scroll', function () {
+                if (!ticking) {
+                    ticking = true;
+                    requestAnimationFrame(updateScrollEffects);
+                }
+            }, { passive: true });
+            updateScrollEffects();
+        })();
+
+        // 0D. Non-Blocking Phone Reels Player + Debounced Viewport-Based Stepper
+        (function () {
+            var B = "https://reels-river-scroll.lovable.app/__l5e/assets-v1/";
+            var REELS = [
+                {
+                    src: B + "890d89ae-b824-406b-83ca-3e1e33be23b6/reel-1.mp4",
+                    poster: B + "a8ffc1fb-2e99-42ab-b759-2db1adde1d9a/reel-1-poster.jpg",
+                    url: "https://www.instagram.com/reel/DE7EtxdtWMQ/",
+                    title: "FREE e-book with 35 Content Marketing Prompts"
+                },
+                {
+                    src: B + "73bc4127-1343-4c8d-9ad6-4ec484b7b54d/reel-2.mp4",
+                    poster: B + "670a7a1a-5aa5-4dc3-8ccf-c3e9dbb93f10/reel-2-poster.jpg",
+                    url: "https://www.instagram.com/reel/DFPsncHtDwP/",
+                    title: "Watch this before it disappears"
+                },
+                {
+                    src: B + "d364bb24-c71f-48ef-946a-d25e604037ca/reel-3.mp4",
+                    poster: B + "5d494e27-5744-4484-8e0d-fb5aeda921d1/reel-3-poster.jpg",
+                    url: "https://www.instagram.com/reel/DTfQYTzDPfy/",
+                    title: "Weekly Reels That Grow Your Business"
+                }
+            ];
+
+            var track = document.getElementById("dpTrack");
+            var dots = document.getElementById("dpDots");
+            var capEl = document.getElementById("dpCap");
+            var tagEl = document.getElementById("dpTag");
+            var active = -1;
+            if (!track || !dots) return;
+
+            REELS.forEach(function (r, i) {
+                var s = document.createElement("div");
+                s.className = "dp-slide";
+                s.innerHTML =
+                    '<div class="dp-media"><img src="' + r.poster + '" alt="" loading="lazy"></div>' +
+                    '<a class="dp-link" href="' + r.url + '" target="_blank" rel="noopener noreferrer">↗ Watch on Instagram</a>';
+                track.appendChild(s);
+
+                var d = document.createElement("button");
+                d.type = "button";
+                d.setAttribute("aria-label", "Show reel " + (i + 1));
+                d.innerHTML = "<span></span>";
+                d.onclick = function () {
+                    scrollTrackTo(i, true);
+                };
+                dots.appendChild(d);
+            });
+
+            function show(i) {
+                if (i === active || i < 0 || i >= REELS.length) return;
+                if (active >= 0) {
+                    var old = REELS[active];
+                    var prevMedia = track.children[active].querySelector(".dp-media");
+                    var prevVideo = prevMedia.querySelector("video");
+                    if (prevVideo) {
+                        prevVideo.pause();
+                        prevVideo.removeAttribute("src");
+                        prevVideo.load();
+                    }
+                    prevMedia.innerHTML = '<img src="' + old.poster + '" alt="">';
+                }
+
+                active = i;
+                var r = REELS[i];
+                var m = track.children[i].querySelector(".dp-media");
+                m.innerHTML =
+                    '<video playsinline loop muted preload="metadata" poster="' + r.poster + '" src="' + r.src + '"></video>' +
+                    '<button type="button" class="dp-hit" aria-label="Pause reel"></button>' +
+                    '<div class="dp-play" hidden>▶</div>' +
+                    '<button type="button" class="dp-mute" aria-label="Turn sound on">🔇</button>' +
+                    '<div class="dp-bar"><div></div></div>';
+
+                var v = m.querySelector("video");
+                var hit = m.querySelector(".dp-hit");
+                var pl = m.querySelector(".dp-play");
+                var mu = m.querySelector(".dp-mute");
+                var bar = m.querySelector(".dp-bar div");
+
+                var play = function () {
+                    var p = v.play();
+                    if (p && p.catch) p.catch(function () {});
+                };
+
+                v.onplay = function () { pl.hidden = true; hit.setAttribute("aria-label", "Pause reel"); };
+                v.onpause = function () { pl.hidden = false; hit.setAttribute("aria-label", "Play reel"); };
+                v.ontimeupdate = function () {
+                    if (v.duration) bar.style.width = (v.currentTime / v.duration * 100) + "%";
+                };
+                v.onerror = function () {
+                    m.innerHTML = '<div style="height:100%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;color:#666;padding:20px">This reel couldn’t play here. Use the Instagram link below.</div>';
+                };
+                hit.onclick = function () { v.paused ? play() : v.pause(); };
+                mu.onclick = function () {
+                    v.muted = !v.muted;
+                    mu.textContent = v.muted ? "🔇" : "🔊";
+                    mu.setAttribute("aria-label", v.muted ? "Turn sound on" : "Turn sound off");
+                    if (!v.muted) play();
+                };
+
+                play();
+                if (capEl) capEl.textContent = r.title;
+                if (tagEl) tagEl.textContent = "0" + (i + 1) + " / 0" + REELS.length;
+                Array.prototype.forEach.call(dots.children, function (d, j) {
+                    d.setAttribute("aria-pressed", j === i);
+                });
+            }
+
+            var currentIndex = 0;
+            var programmaticUntil = 0;
+            var trackScrollDebounce = null;
+
+            function scrollTrackTo(index, smooth) {
+                var clamped = Math.max(0, Math.min(REELS.length - 1, index));
+                currentIndex = clamped;
+                programmaticUntil = Date.now() + 420;
+                track.scrollTo({
+                    top: clamped * track.clientHeight,
+                    behavior: smooth ? "smooth" : "auto"
+                });
+                show(clamped);
+            }
+
+            track.addEventListener("scroll", function () {
+                clearTimeout(trackScrollDebounce);
+                trackScrollDebounce = setTimeout(function () {
+                    var h = track.clientHeight || 1;
+                    var idx = Math.min(REELS.length - 1, Math.max(0, Math.round(track.scrollTop / h)));
+                    currentIndex = idx;
+                    show(idx);
+                }, 90);
+            }, { passive: true });
+
+            show(0);
+
+            var section = document.getElementById("blueprints-section");
+            if (!section || REELS.length <= 1) return;
+
+            var scrollRaf = null;
+            window.addEventListener("scroll", function () {
+                if (scrollRaf) return;
+                scrollRaf = requestAnimationFrame(function () {
+                    scrollRaf = null;
+                    if (Date.now() < programmaticUntil) return;
+
+                    var rect = section.getBoundingClientRect();
+                    var vh = window.innerHeight || document.documentElement.clientHeight;
+                    if (rect.bottom < 0 || rect.top > vh) return;
+
+                    var progress = Math.min(0.9999, Math.max(0, (vh * 0.55 - rect.top) / Math.max(1, rect.height * 0.75)));
+                    var targetIndex = Math.min(REELS.length - 1, Math.floor(progress * REELS.length));
+                    if (targetIndex !== currentIndex) {
+                        scrollTrackTo(targetIndex, true);
+                    }
+                });
+            }, { passive: true });
+        })();
+
+        // 0E. FAQ Smooth Accordion
+        (function () {
+            document.querySelectorAll('#faq-section .faq-trigger').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var expanded = btn.getAttribute('aria-expanded') === 'true';
+                    var item = btn.closest('.faq-item');
+                    var icon = btn.querySelector('.faq-icon');
+
+                    btn.setAttribute('aria-expanded', String(!expanded));
+                    if (item) item.classList.toggle('is-open', !expanded);
+                    if (icon) icon.textContent = expanded ? '+' : '−';
+                });
+            });
+        })();
+
         try {
             // 1. Testimonials Data
             const testimonials = [
@@ -1422,9 +2180,13 @@
                     const idx = Number(dot.dataset.testimonialIdx);
                     const item = testimonials[idx];
                     if (!item) return;
-                    brandEl.textContent = item.brand;
-                    quoteEl.textContent = item.quote;
-                    authorEl.textContent = item.author;
+                    quoteEl.style.opacity = '0';
+                    setTimeout(() => {
+                        brandEl.textContent = item.brand;
+                        quoteEl.textContent = item.quote;
+                        authorEl.textContent = item.author;
+                        quoteEl.style.opacity = '1';
+                    }, 160);
                     dots.forEach((d, i) => {
                         d.classList.toggle('bg-white', i === idx);
                         d.classList.toggle('bg-white/30', i !== idx);
@@ -1490,15 +2252,15 @@
                 caseModalTag.textContent = cs.tag;
                 caseModalContent.innerHTML = `
                     <div>
-                        <h3 class="font-display text-2xl font-semibold text-ink tracking-tight">${cs.title}</h3>
-                        <div class="mt-2 inline-block text-xs font-semibold px-3 py-1 rounded-full bg-neutral-100 text-ink">${cs.metric}</div>
+                        <h3 class="font-display text-2xl font-semibold text-white tracking-tight">${cs.title}</h3>
+                        <div class="mt-2 inline-block text-xs font-semibold px-3 py-1 rounded-full bg-[#9d79bc]/20 border border-[#9d79bc]/40 text-[#D6BCEB]">${cs.metric}</div>
                     </div>
-                    <p class="text-sm text-mutedDark leading-relaxed">${cs.summary}</p>
-                    <ul class="space-y-2 text-sm text-ink list-disc pl-5">
+                    <p class="text-sm text-white/80 leading-relaxed">${cs.summary}</p>
+                    <ul class="space-y-2 text-sm text-white/90 list-disc pl-5">
                         ${cs.highlights.map(h => `<li>${h}</li>`).join('')}
                     </ul>
                     <div class="pt-2 flex flex-wrap items-center gap-3">
-                        <a href="https://zcal.co/digitalpractises/60min" target="_blank" rel="noopener noreferrer" class="btn-rect-dark">
+                        <a href="https://zcal.co/digitalpractises/60min" target="_blank" rel="noopener noreferrer" class="btn-rect-light">
                             <span>Discuss a similar project</span>
                             <span aria-hidden="true">↗</span>
                         </a>
@@ -1547,7 +2309,7 @@
     <li style="margin-bottom: 6px;"><strong style="color: #666666;">Platform Alignment:</strong> Focusing effort on the platforms where your target decision-makers actually hang out (e.g., LinkedIn for B2B services, Instagram and TikTok for consumer brands).</li>
     <li style="margin-bottom: 6px;"><strong style="color: #666666;">Strategic Visual Storytelling:</strong> Using short-form video and high-quality portfolio showcases to demonstrate problem-solving capability immediately.</li>
   </ul>
-<div style="margin-top: 32px; padding: 28px 32px; background-color: #FAFAFA; border: 1px solid #EAEAEA; border-radius: 12px;">
+  <div style="margin-top: 32px; padding: 28px 32px; background-color: #FAFAFA; border: 1px solid #EAEAEA; border-radius: 12px;">
     <h3 style="margin-top: 0; margin-bottom: 10px; font-size: 1.15rem; color: #111111;">
       <strong>💡 Ready to Scale Your Local Online Presence?</strong>
     </h3>
@@ -1575,7 +2337,7 @@
     <li style="margin-bottom: 6px;">One of the main reasons business owners hesitate to invest in digital marketing is the lack of clear reporting. Generic monthly reports listing impressions or vanity likes do not explain how your marketing spend contributes to business growth.</li>
     <li style="margin-bottom: 6px;">Partnering with a strategic digital marketing provider ensures your reporting focuses on executive-level metrics:</li>
   </ul>
-<div style="overflow-x: auto; margin-top: 16px; margin-bottom: 24px;">
+  <div style="overflow-x: auto; margin-top: 16px; margin-bottom: 24px;">
     <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem; color: #666666;">
       <thead>
         <tr style="border-bottom: 1px solid #E5E5E5;">
@@ -1604,7 +2366,7 @@
   <p style="margin-bottom: 8px; color: #666666;">Leading digital marketing professionals don’t use Artificial Intelligence to spit out generic, unpolished posts—that alienates prospective customers who demand authenticity. Instead, AI tools are deployed behind the scenes to streamline administrative burden:</p>
   <ul style="list-style-type: disc; padding-left: 20px; margin-top: 8px; margin-bottom: 16px; color: #666666;">
     <li style="margin-bottom: 6px;"><strong style="color: #666666;">Deep Market &amp; Keyword Research:</strong> Analyzing search trends and local competitor positioning in minutes.</li>
-    <li style="margin-bottom: 6px;"><strong style="color: #666666;">Workflow Optimization:</strong> Generating metadata, drafting strategic briefs, and repurposing core assests across multiple platforms.</li>
+    <li style="margin-bottom: 6px;"><strong style="color: #666666;">Workflow Optimization:</strong> Generating metadata, drafting strategic briefs, and repurposing core assets across multiple platforms.</li>
     <li style="margin-bottom: 6px;"><strong style="color: #666666;">Human-Led Strategy:</strong> Leaving high-level creative direction, brand positioning, and client communication to experienced human strategists.</li>
   </ul>
 
@@ -1652,7 +2414,6 @@
   <p style="margin-bottom: 12px;"><strong style="color: #666666;">2. Converts Visitors:</strong> It immediately tells a user who you serve, how you solve their problem, and what action to take next.</p>
   <p style="margin-bottom: 16px;">Data shows that consumer retention on social relies heavily on <strong style="color: #666666;">clear value delivery and rapid responsiveness</strong> rather than forced corporate language. Below is the step-by-step framework to transform your Instagram bio into a continuous lead generator.</p>
 
-  <!-- Section 1 -->
   <h3 style="margin-top: 24px; margin-bottom: 8px; color: #666666;"><strong style="color: #666666;">1. Optimize Your "Name Field" for Search (SEO)</strong></h3>
   <p style="margin-bottom: 12px;">The single biggest mistake small business owners make is placing only their brand name in the <strong style="color: #666666;">Name Field</strong> (the bold line beneath your profile image).</p>
   <p style="margin-bottom: 12px;">Instagram's search engine indexes two main text areas for profile queries: your <strong style="color: #666666;">Username (@handle)</strong> and your <strong style="color: #666666;">Name Field</strong>. If your business is named "<em>Summit Studio</em>", searching for that name won't help someone looking for a local marketing strategist or boutique coffee roaster.</p>
@@ -1667,7 +2428,6 @@
   </ul>
   <p style="margin-bottom: 16px;">By incorporating target keywords directly into your Name Field, your profile begins to rank when target buyers search for those terms directly inside the platform.</p>
 
-  <!-- Section 2 -->
   <h3 style="margin-top: 24px; margin-bottom: 8px; color: #666666;"><strong style="color: #666666;">2. Clearly Define Your Buyer Persona &amp; Unique Value Proposition</strong></h3>
   <p style="margin-bottom: 12px;">Within your 150-character bio body, you must instantly communicate your core offer. Rather than listing vague adjectives (“<em>Passionate about design</em>”), focus directly on your <strong style="color: #666666;">primary buyer persona</strong> and the transformation you provide.</p>
   <p style="margin-bottom: 10px;">Structure your messaging around three core questions:</p>
@@ -1677,7 +2437,6 @@
   <p style="margin-bottom: 6px;"><strong style="color: #666666;">The Value Formula:</strong></p>
   <p style="margin-bottom: 16px;">"<em>We help [Target Persona] achieve [Desired Outcome] through [Unique Service/Product].</em>"</p>
 
-  <!-- CTA Block 1 -->
   <div style="margin-top: 28px; margin-bottom: 24px; padding: 28px 32px; background-color: #FAFAFA; border: 1px solid #EAEAEA; border-radius: 12px;">
     <h3 style="margin-top: 0; margin-bottom: 10px; font-size: 1.15rem; color: #111111;">
       <strong>Struggling to translate your social media presence into actual business ROI?</strong>
@@ -1692,7 +2451,6 @@
     </p>
   </div>
 
-  <!-- Section 3 -->
   <h3 style="margin-top: 24px; margin-bottom: 8px; color: #666666;"><strong style="color: #666666;">3. Add Human Proof and Trust Signals</strong></h3>
   <p style="margin-bottom: 12px;">Industry studies reveal that <strong style="color: #666666;">quality of service, original content, and brand authenticity</strong> are the primary reasons users hit the follow button.</p>
   <p style="margin-bottom: 8px;">Include a micro-line of social proof inside your bio to build immediate authority:</p>
@@ -1702,7 +2460,6 @@
     <li style="margin-bottom: 6px;"><strong style="color: #666666;">Press / Awards:</strong> "<em>Featured in Forbes &amp; Inc. 🏆</em>"</li>
   </ul>
 
-  <!-- Section 4 -->
   <h3 style="margin-top: 24px; margin-bottom: 8px; color: #666666;"><strong style="color: #666666;">4. Direct Action: Use a Focused Call to Action (CTA) &amp; Link Strategy</strong></h3>
   <p style="margin-bottom: 12px;">Never leave your profile visitors guessing what to do next. The final line of your bio should direct traffic to a single, measurable destination using an explicit Call to Action (CTA) paired with a visual pointer ( 👇 ).</p>
   <p style="margin-bottom: 8px;"><strong style="color: #666666;">High-Converting CTA Examples:</strong></p>
@@ -1713,7 +2470,6 @@
   </ul>
   <p style="margin-bottom: 16px;"><strong style="color: #666666;">Link Optimization Tip:</strong> Avoid linking to a generic website homepage where visitors get lost. Use a focused landing page or link aggregator (e.g., custom website page, Linktree, or Framer page) that highlights 2–3 clear pathways: your lead magnet, primary booking link, or top-selling product.</p>
 
-  <!-- Section 5 -->
   <h3 style="margin-top: 24px; margin-bottom: 8px; color: #666666;"><strong style="color: #666666;">5. Instagram Bio Layout Checklist</strong></h3>
 
   <div style="overflow-x: auto; margin-top: 16px; margin-bottom: 24px; padding: 16px 20px; background-color: #FAFAFA; border: 1px solid #EAEAEA; border-radius: 10px;">
@@ -1755,7 +2511,6 @@
     </table>
   </div>
 
-  <!-- CTA Block 2 -->
   <div style="margin-top: 28px; padding: 28px 32px; background-color: #FAFAFA; border: 1px solid #EAEAEA; border-radius: 12px;">
     <h3 style="margin-top: 0; margin-bottom: 10px; font-size: 1.15rem; color: #111111;">
       <strong>Transform Your Instagram Profile into a Revenue-Generating Engine</strong>
@@ -1800,7 +2555,6 @@
 
   <p style="margin-bottom: 16px;">A thorough audit bridges the gap between creating great content and actually getting discovered. Below is a step-by-step framework to evaluate your profile, refine your content strategy, and optimize for virality.</p>
 
-  <!-- Section 1 -->
   <h3 style="margin-top: 24px; margin-bottom: 8px; color: #666666;"><strong style="color: #666666;">1. Profile &amp; Bio SEO: Turn Searchers into Followers</strong></h3>
   <p style="margin-bottom: 8px;">Before a video goes viral, your profile must be indexed correctly by Instagram's internal search engine.</p>
   <ul style="list-style-type: disc; padding-left: 20px; margin-top: 8px; margin-bottom: 16px; color: #666666;">
@@ -1810,7 +2564,6 @@
     <li style="margin-bottom: 6px;"><strong style="color: #666666;">High-Contrast Profile Picture:</strong> Use a high-resolution headshot or clean brand icon that remains legible on small screens.</li>
   </ul>
 
-  <!-- Section 2 -->
   <h3 style="margin-top: 24px; margin-bottom: 8px; color: #666666;"><strong style="color: #666666;">2. Content Strategy Audit: Pushing the Right Signals</strong></h3>
   <p style="margin-bottom: 12px;">Viral content relies on initial engagement signals. The algorithm looks at <strong style="color: #666666;">Watch Time</strong>, <strong style="color: #666666;">Shares</strong>, and <strong style="color: #666666;">Saves</strong> to decide whether to push your content to non-followers via the Explore page and Reels feed.</p>
 
@@ -1850,7 +2603,6 @@
     </table>
   </div>
 
-  <!-- CTA Block 1 -->
   <div style="margin-top: 24px; margin-bottom: 24px; padding: 28px 32px; background-color: #FAFAFA; border: 1px solid #EAEAEA; border-radius: 12px;">
     <h3 style="margin-top: 0; margin-bottom: 10px; font-size: 1.15rem; color: #111111;">
       <strong>💡 Want a Done-For-You Instagram Strategy?</strong>
@@ -1860,14 +2612,12 @@
     </p>
   </div>
 
-  <!-- Section 3 -->
   <h3 style="margin-top: 24px; margin-bottom: 8px; color: #666666;"><strong style="color: #666666;">3. SEO &amp; Discoverability Checklist</strong></h3>
   <p style="margin-bottom: 10px;">Instagram functions like a visual search engine. Ensure every post gives the algorithm context on who to serve it to.</p>
   <p style="margin-bottom: 8px;"><strong style="color: #666666;">1. In-Caption Keyword Optimization:</strong> Use descriptive primary and long-tail keywords directly in captions rather than burying them only in hashtags.</p>
   <p style="margin-bottom: 8px;"><strong style="color: #666666;">2. Alt Text:</strong> Add custom visual descriptions in <em>Advanced Settings</em> before publishing. This helps visually impaired users while providing context to image-recognition algorithms.</p>
   <p style="margin-bottom: 16px;"><strong style="color: #666666;">3. Targeted Hashtags:</strong> Use 3–5 hyper-relevant niche hashtags. Avoid banned or generic tags like <span style="text-decoration: underline;">#love</span> or <span style="text-decoration: underline;">#viral</span>.</p>
 
-  <!-- Section 4 -->
   <h3 style="margin-top: 24px; margin-bottom: 8px; color: #666666;"><strong style="color: #666666;">4. Account Health &amp; Audience Authenticity</strong></h3>
   <p style="margin-bottom: 8px;">A bloated profile with ghost followers or low engagement rates will struggle to hit viral reach.</p>
   <ul style="list-style-type: disc; padding-left: 20px; margin-top: 8px; margin-bottom: 12px; color: #666666;">
@@ -1888,7 +2638,6 @@
     <li style="margin-bottom: 6px;"><strong style="color: #666666;">Posting Consistency &amp; Timing:</strong> Check <em>Instagram Insights</em> for when your followers are active and maintain a predictable posting cadence.</li>
   </ul>
 
-  <!-- CTA Block 2 -->
   <div style="margin-top: 28px; padding: 28px 32px; background-color: #FAFAFA; border: 1px solid #EAEAEA; border-radius: 12px;">
     <h3 style="margin-top: 0; margin-bottom: 10px; font-size: 1.15rem; color: #111111;">
       <strong>Ready to Turn Your Instagram into a Growth Engine?</strong>
@@ -1929,511 +2678,30 @@
   <p style="margin-bottom: 16px;">Let's fix that.</p>
 
   <h3 style="margin-top: 24px; margin-bottom: 8px; color: #666666;"><strong style="color: #666666;">The Retention Reality Check: Why Your Current Stack Is Leaking Revenue</strong></h3>
-  <p style="margin-bottom: 12px;">Most sales and customer success tech stacks are built backward.</p>
-  <p style="margin-bottom: 12px;">They are obsessively designed for the hunt.</p>
-  <p style="margin-bottom: 12px;">Inbound capture. Cold outreach sequencing. Opportunity stages. Deal signing.</p>
-  <p style="margin-bottom: 12px;">Then what?</p>
-  <p style="margin-bottom: 12px;">The customer gets dumped over the fence into a static database, left to survive on generic marketing newsletters and frantic emails sent sixty days before the contract expires.</p>
-  <p style="margin-bottom: 12px;">That’s not account management.</p>
-  <p style="margin-bottom: 16px;">That’s negligence.</p>
-
-  <h3 style="margin-top: 24px; margin-bottom: 8px; color: #666666;"><strong style="color: #666666;">The Hidden Cost of the "CRM-Only" Trap</strong></h3>
-  <p style="margin-bottom: 12px;">Let's debunk a massive lie:</p>
-  <p style="margin-bottom: 12px;">“Our CRM can handle post-sale workflows just fine.”</p>
-  <p style="margin-bottom: 12px;">Can it?</p>
-  <p style="margin-bottom: 12px;">Traditional CRMs are glorious, glorified digital filing cabinets. They track past interactions. They store contracts. They log activities.</p>
-  <p style="margin-bottom: 12px;">They are fundamentally retrospective.</p>
-  <p style="margin-bottom: 12px;">Account management requires the exact opposite.</p>
-  <p style="margin-bottom: 12px;">You need telemetry. Signals. Momentum.</p>
-  <p style="margin-bottom: 12px;">When your account managers spend four hours a week manually updating CRM fields instead of parsing product usage drops or mapping stakeholder changes, you are paying a massive hidden tax.</p>
-  <p style="margin-bottom: 12px;">You miss the warning signs.</p>
-  <p style="margin-bottom: 12px;">A champion leaves. Usage drops 14%. Support tickets spike.</p>
-  <p style="margin-bottom: 12px;">Your CRM says nothing. It just sits there.</p>
-  <p style="margin-bottom: 12px;">Until the churn notice lands on your desk.</p>
-  <p style="margin-bottom: 16px;">Brutal.</p>
-
-  <h3 style="margin-top: 24px; margin-bottom: 8px; color: #666666;"><strong style="color: #666666;">Retention vs. Expansion: Two Sides of the Same High-Growth Coin</strong></h3>
-  <p style="margin-bottom: 12px;">Here's the shift you need to make right now:</p>
-  <p style="margin-bottom: 12px;">Retention is defense. Expansion is offense.</p>
-  <p style="margin-bottom: 12px;">You cannot win the game playing only one side of the ball.</p>
-  <p style="margin-bottom: 12px;">Retention protects your baseline. It keeps the lights on.</p>
-  <p style="margin-bottom: 12px;">Expansion? That’s where enterprise value is built.</p>
-  <p style="margin-bottom: 12px;">It’s selling three new business units because unit one saw a 4x ROI. It’s upgrading tiers because the customer blew past their consumption caps three months early.</p>
-  <p style="margin-bottom: 12px;">To scale predictably, you need software that treats retention and expansion not as separate post-sale silos, but as continuous, compounding loops.</p>
-  <p style="margin-bottom: 12px;">Protect the core. Exploit the whitespace.</p>
-  <p style="margin-bottom: 16px;">Always.</p>
+  <p style="margin-bottom: 12px;">Most sales and customer success tech stacks are built backward. They are obsessively designed for the hunt: inbound capture, cold outreach sequencing, opportunity stages, deal signing. Then the customer gets dumped over the fence into a static database, left to survive on generic newsletters and frantic emails sent sixty days before renewal.</p>
 
   <h3 style="margin-top: 24px; margin-bottom: 8px; color: #666666;"><strong style="color: #666666;">The Non-Negotiable Core: What Top Account Management Software Must Actually Do</strong></h3>
-  <p style="margin-bottom: 12px;">Don't get blinded by slick demo decks and AI buzzwords.</p>
-  <p style="margin-bottom: 12px;">When you strip away the marketing fluff, your platform needs to execute four core operational pillars with absolute precision.</p>
-  <p style="margin-bottom: 16px;">If a tool fails at even one of these? Walk away.</p>
-
-  <h3 style="margin-top: 24px; margin-bottom: 8px; color: #666666;"><strong style="color: #666666;">Real-Time Account Health Scoring That Predicts Churn Before It Happens</strong></h3>
-  <p style="margin-bottom: 12px;">No more subjective "gut feelings."</p>
-  <p style="margin-bottom: 12px;">I don't care if your CSM "feels good" about an account. Show me the signals.</p>
-  <p style="margin-bottom: 8px;">A legitimate platform synthesizes multi-dimensional data into an objective, dynamic health score:</p>
-  <ul style="list-style-type: disc; padding-left: 20px; margin-top: 8px; margin-bottom: 12px; color: #666666;">
-    <li style="margin-bottom: 6px;"><strong style="color: #666666;">Telemetry Data:</strong> Actual product usage, login frequency, and feature adoption.</li>
-    <li style="margin-bottom: 6px;"><strong style="color: #666666;">Relationship Depth:</strong> Last executive touchpoint, response latency, and sentiment analysis.</li>
-    <li style="margin-bottom: 6px;"><strong style="color: #666666;">Operational Friction:</strong> Support ticket volume, unresolved bugs, and SLA breaches.</li>
-    <li style="margin-bottom: 6px;"><strong style="color: #666666;">Commercial Health:</strong> Payment history, contract tenure, and upcoming budget cycles.</li>
-  </ul>
-  <p style="margin-bottom: 12px;">If an account drops from green to yellow, you shouldn't find out during a quarterly business review.</p>
-  <p style="margin-bottom: 12px;">You should know ten minutes after the anomaly triggers.</p>
-  <p style="margin-bottom: 16px;">Automated. Unforgiving. Clear.</p>
-
-  <h3 style="margin-top: 24px; margin-bottom: 8px; color: #666666;"><strong style="color: #666666;">Whitespace Mapping and Expansion Pipeline Tracking</strong></h3>
-  <p style="margin-bottom: 12px;">You can't cross-sell what you can't see.</p>
-  <p style="margin-bottom: 12px;">Whitespace mapping exposes the revenue gaps inside your existing accounts.</p>
-  <p style="margin-bottom: 12px;">Which departments are using your software?</p>
-  <p style="margin-bottom: 12px;">Which enterprise subsidiaries haven't been touched yet?</p>
-  <p style="margin-bottom: 12px;">Which premium add-ons match their current usage patterns?</p>
-  <p style="margin-bottom: 12px;">Top-tier software visualizes your product catalog against the customer's corporate matrix. It turns abstract upsell targets into clear, visual territory maps for your account directors.</p>
-  <p style="margin-bottom: 12px;">Identify the gap. Build the pipeline. Close the expansion.</p>
-  <p style="margin-bottom: 16px;">Simple.</p>
-
-  <h3 style="margin-top: 24px; margin-bottom: 8px; color: #666666;"><strong style="color: #666666;">Collaborative Key Account Planning and Org Chart Mapping</strong></h3>
-  <p style="margin-bottom: 12px;">People buy from people. But enterprises buy across committees.</p>
-  <p style="margin-bottom: 12px;">The average B2B buying group now involves six to ten distinct stakeholders.</p>
-  <p style="margin-bottom: 12px;">If your account manager is only talking to one person, that account is on life support. You just don't know it yet.</p>
-  <p style="margin-bottom: 12px;">Your software must deliver native, dynamic org-charting.</p>
-  <p style="margin-bottom: 8px;">Not a static slide deck hidden in Google Drive. A live, interactive map that identifies:</p>
-  <ul style="list-style-type: disc; padding-left: 20px; margin-top: 8px; margin-bottom: 12px; color: #666666;">
-    <li style="margin-bottom: 6px;"><strong style="color: #666666;">Champions:</strong> Who is actively selling for you internally?</li>
-    <li style="margin-bottom: 6px;"><strong style="color: #666666;">Economic Buyers:</strong> Who controls the budget allocations?</li>
-    <li style="margin-bottom: 6px;"><strong style="color: #666666;">Blockers:</strong> Who hates your guts and wants to rip you out?</li>
-    <li style="margin-bottom: 6px;"><strong style="color: #666666;">The Unengaged:</strong> Who holds political power but hasn't joined a call yet?</li>
-  </ul>
-  <p style="margin-bottom: 12px;">Link these human nodes directly to your joint success plans. Collaborate with the customer. Share the roadmap.</p>
-  <p style="margin-bottom: 16px;">Align or die.</p>
-
-  <h3 style="margin-top: 24px; margin-bottom: 8px; color: #666666;"><strong style="color: #666666;">Automated Touchpoints and Multi-Channel Engagement Triggers</strong></h3>
-  <p style="margin-bottom: 12px;">Manual monitoring doesn't scale.</p>
-  <p style="margin-bottom: 12px;">You cannot expect a team managing dozens of high-value accounts to manually track every renewal date, usage drop, or new executive hire.</p>
-  <p style="margin-bottom: 8px;">The system must run plays for them.</p>
-  <ul style="list-style-type: disc; padding-left: 20px; margin-top: 8px; margin-bottom: 12px; color: #666666;">
-    <li style="margin-bottom: 6px;"><strong style="color: #666666;">Scenario A:</strong> A key champion updates their LinkedIn profile to a new company? Trigger: Alert the account owner and generate a warm handoff task.</li>
-    <li style="margin-bottom: 6px;"><strong style="color: #666666;">Scenario B:</strong> A tier-one account drops below 50% weekly active users? Trigger: Automatically ping the lead engineer and spin up an intervention play.</li>
-    <li style="margin-bottom: 6px;"><strong style="color: #666666;">Scenario C:</strong> Usage hits 85% of tier capacity? Trigger: Alert the AE to initiate the expansion conversation with pre-built ROI data.</li>
-  </ul>
-  <p style="margin-bottom: 16px;">Proactive over reactive. Every single time.</p>
-
-  <h3 style="margin-top: 24px; margin-bottom: 8px; color: #666666;"><strong style="color: #666666;">Top Account Management Software Contenders: The Heavyweights Reviewed</strong></h3>
-  <p style="margin-bottom: 12px;">Every platform claims to be the "all-in-one" solution.</p>
-  <p style="margin-bottom: 12px;">They aren't.</p>
-  <p style="margin-bottom: 16px;">Different architectures serve completely different stages of business maturity. Let's break down the market leaders without the vendor bias.</p>
-
-  <div style="overflow-x: auto; margin-top: 12px; margin-bottom: 20px; padding: 16px 20px; background-color: #FAFAFA; border: 1px solid #EAEAEA; border-radius: 10px;">
-    <p style="margin-top: 0; margin-bottom: 8px; font-weight: 700; color: #666666;">Enterprise Scale &amp; Complexity</p>
-    <pre style="margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.85rem; line-height: 1.5; color: #666666; white-space: pre;">  ▲
-  │  ( Gainsight )
-  │   • Deep enterprise-grade customization, multi-dimensional health models,
-  │     and heavy governance for complex, multi-tier organizations.
-  │
-  │  ( Planhat )
-  │   • Highly extensible data model combining CRM, CS, and professional services
-  │     with modern UI and flexible workspace configuration.
-  │
-  │  ( Totango )
-  │   • Modular SuccessBLOCs providing structured, prescriptive paths
-  │     for scaling customer success motions without a blank canvas.
-  │
-  │  ( Catalyst )
-  │   • Focused on fast time-to-value, streamlined health tracking, and
-  │     rapid deployment for mid-market and scaling teams.
-  │
-  │  ( Kapta )
-  │   • Niche positioning tailored specifically for Strategic Key Account
-  │     Management (KAM), account planning, and executive alignment.
-  └───────────────────────────────────────────────────────────────────►
-  Structured / Strategic KAM                   Agile / Rapid CX</pre>
-  </div>
-
-  <h3 style="margin-top: 24px; margin-bottom: 8px; color: #666666;"><strong style="color: #666666;">Gainsight: The Enterprise Goliath for Predictive Customer Success</strong></h3>
-  <p style="margin-bottom: 12px;">Look, Gainsight is the elephant in the room.</p>
-  <p style="margin-bottom: 0;">They invented the modern customer success category. If you run a massive enterprise with thousands of accounts, deep data lakes, and complex multi-product lines, they remain the gold standard.</p>
-<!-- Gainsight Pros & Cons Table -->
-  <div style="overflow-x: auto; margin-top: 16px; margin-bottom: 16px; padding: 16px 20px; background-color: #FAFAFA; border: 1px solid #EAEAEA; border-radius: 10px;">
-    <p style="margin-top: 0; margin-bottom: 12px; font-weight: 700; color: #666666;">Pros &amp; Cons Overview</p>
-    <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.92rem; color: #666666;">
-      <thead>
-        <tr style="border-bottom: 1px solid #E5E5E5;">
-          <th style="padding: 10px 16px 10px 0; font-weight: 700; color: #666666;">✓ Pros</th>
-          <th style="padding: 10px 0 10px 16px; font-weight: 700; color: #666666;">✕ Cons</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr style="border-bottom: 1px solid #EAEAEA;">
-          <td style="padding: 10px 16px 10px 0;">Deep, predictive analytics engines</td>
-          <td style="padding: 10px 0 10px 16px;">Brutal implementation timelines</td>
-        </tr>
-        <tr style="border-bottom: 1px solid #EAEAEA;">
-          <td style="padding: 10px 16px 10px 0;">Boundless workflow customization</td>
-          <td style="padding: 10px 0 10px 16px;">Requires dedicated admin resources</td>
-        </tr>
-        <tr>
-          <td style="padding: 10px 16px 10px 0;">Massive user community and talent</td>
-          <td style="padding: 10px 0 10px 16px;">Prohibitive enterprise pricing</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
   <ul style="list-style-type: disc; padding-left: 20px; margin-top: 8px; margin-bottom: 16px; color: #666666;">
-    <li style="margin-bottom: 6px;"><strong style="color: #666666;">The Standout Feature:</strong> Journey Orchestrator. It lets you engineer hyper-complex, multi-variant customer journeys combining human tasks with automated communications driven by live telemetry data.</li>
-    <li style="margin-bottom: 6px;"><strong style="color: #666666;">The Trade-off:</strong> Gainsight is heavy. Don't expect to spin this up in a weekend. You'll need a dedicated operational architect just to maintain it.</li>
-    <li style="margin-bottom: 6px;"><strong style="color: #666666;">Bottom Line:</strong> The undisputed pick for large-scale enterprises with deep pockets and complex operational models.</li>
+    <li style="margin-bottom: 6px;"><strong style="color: #666666;">Real-Time Account Health Scoring:</strong> Synthesizes telemetry data, relationship depth, operational friction, and commercial health into objective alerts before churn happens.</li>
+    <li style="margin-bottom: 6px;"><strong style="color: #666666;">Whitespace Mapping &amp; Expansion Pipeline:</strong> Visualizes your product catalog against the customer's corporate matrix to expose cross-sell and upsell opportunities.</li>
+    <li style="margin-bottom: 6px;"><strong style="color: #666666;">Collaborative Org Chart Mapping:</strong> Identifies champions, economic buyers, blockers, and unengaged stakeholders across the buying committee.</li>
+    <li style="margin-bottom: 6px;"><strong style="color: #666666;">Automated Touchpoints:</strong> Triggers instant intervention or expansion plays when champions move roles, active usage drops, or seat capacity nears 85%.</li>
   </ul>
 
-  <!-- Totango -->
-  <h3 style="margin-top: 24px; margin-bottom: 8px; color: #666666;"><strong style="color: #666666;">Totango: The Agile, Composable Engine for Fast-Moving Teams</strong></h3>
-  <p style="margin-bottom: 12px;">Totango tackles enterprise scale from a different angle: modular agility.</p>
-  <p style="margin-bottom: 12px;">They pioneered "SuccessBLOCs"—pre-packaged, plug-and-play workflows built for specific goals like onboarding, renewal tracking, or churn intervention.</p>
-
-  <div style="overflow-x: auto; margin-top: 16px; margin-bottom: 16px; padding: 16px 20px; background-color: #FAFAFA; border: 1px solid #EAEAEA; border-radius: 10px;">
-    <p style="margin-top: 0; margin-bottom: 12px; font-weight: 700; color: #666666;">Platform Evaluation Breakdown</p>
-    <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.92rem; color: #666666;">
-      <thead>
-        <tr style="border-bottom: 1px solid #E5E5E5;">
-          <th style="padding: 10px 16px 10px 0; font-weight: 700; color: #666666;">✓ PROS</th>
-          <th style="padding: 10px 0 10px 16px; font-weight: 700; color: #666666;">✕ CONS</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr style="border-bottom: 1px solid #EAEAEA;">
-          <td style="padding: 10px 16px 10px 0;">Fast, modular deployment</td>
-          <td style="padding: 10px 0 10px 16px;">UI feels disjointed across modules</td>
-        </tr>
-        <tr style="border-bottom: 1px solid #EAEAEA;">
-          <td style="padding: 10px 16px 10px 0;">Exceptional multi-product support</td>
-          <td style="padding: 10px 0 10px 16px;">Reporting engine has a learning curve</td>
-        </tr>
-        <tr>
-          <td style="padding: 10px 16px 10px 0;">Transparent, scalable architecture</td>
-          <td style="padding: 10px 0 10px 16px;">Can quickly get complex at scale</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <ul style="list-style-type: disc; padding-left: 20px; margin-top: 8px; margin-bottom: 16px; color: #666666;">
-    <li style="margin-bottom: 6px;"><strong style="color: #666666;">The Standout Feature:</strong> SuccessBLOCs. Instead of building every health score and trigger from absolute zero, you install purpose-built functional modules instantly.</li>
-    <li style="margin-bottom: 6px;"><strong style="color: #666666;">The Trade-off:</strong> The user experience can feel fragmented as you scale across dozens of disconnected BLOCs.</li>
-    <li style="margin-bottom: 6px;"><strong style="color: #666666;">Bottom Line:</strong> Ideal for mid-market to enterprise companies that need modular scale without getting bogged down in an eighteen-month systems integration project.</li>
-  </ul>
-
-  <!-- Planhat -->
-  <h3 style="margin-top: 24px; margin-bottom: 8px; color: #666666;"><strong style="color: #666666;">Planhat: The Modern, Data-Obsessed Powerhouse</strong></h3>
-  <p style="margin-bottom: 12px;">Planhat is the platform built for teams that live and die by their data layer.</p>
-  <p style="margin-bottom: 12px;">It sports arguably the cleanest, most modern UI in the space, but beneath that sleek Scandinavian design lies a brutally powerful data engine that ingests, cleans, and surfaces telemetry like a dream.</p>
-
-  <div style="overflow-x: auto; margin-top: 16px; margin-bottom: 16px; padding: 16px 20px; background-color: #FAFAFA; border: 1px solid #EAEAEA; border-radius: 10px;">
-    <p style="margin-top: 0; margin-bottom: 12px; font-weight: 700; color: #666666;">Platform Evaluation Breakdown</p>
-    <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.92rem; color: #666666;">
-      <thead>
-        <tr style="border-bottom: 1px solid #E5E5E5;">
-          <th style="padding: 10px 16px 10px 0; font-weight: 700; color: #666666;">✓ PROS</th>
-          <th style="padding: 10px 0 10px 16px; font-weight: 700; color: #666666;">✕ CONS</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr style="border-bottom: 1px solid #EAEAEA;">
-          <td style="padding: 10px 16px 10px 0;">Modern, lightning-fast UI</td>
-          <td style="padding: 10px 0 10px 16px;">Advanced features require real SQL</td>
-        </tr>
-        <tr style="border-bottom: 1px solid #EAEAEA;">
-          <td style="padding: 10px 16px 10px 0;">Insanely flexible data models</td>
-          <td style="padding: 10px 0 10px 16px;">Smaller third-party partner market</td>
-        </tr>
-        <tr>
-          <td style="padding: 10px 16px 10px 0;">Built-in customer portal features</td>
-          <td style="padding: 10px 0 10px 16px;">Less automated prescriptive logic</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <ul style="list-style-type: disc; padding-left: 20px; margin-top: 8px; margin-bottom: 16px; color: #666666;">
-    <li style="margin-bottom: 6px;"><strong style="color: #666666;">The Standout Feature:</strong> Customer Portals. Planhat lets you expose your internal success plans, health metrics, and roadmaps directly to your clients via secure, custom-branded shared workspaces.</li>
-    <li style="margin-bottom: 6px;"><strong style="color: #666666;">The Trade-off:</strong> It is remarkably open-ended. If you don't have a clear operational strategy going in, its flexible canvas can leave your team overwhelmed.</li>
-    <li style="margin-bottom: 6px;"><strong style="color: #666666;">Bottom Line:</strong> The absolute sweet spot for fast-scaling B2B tech firms that value modern design, product-led signals, and tight cross-functional collaboration.</li>
-  </ul>
-
-  <!-- Catalyst -->
-  <h3 style="margin-top: 24px; margin-bottom: 8px; color: #666666;"><strong style="color: #666666;">Catalyst: The Ultimate Intuitive Workflow Machine</strong></h3>
-  <p style="margin-bottom: 12px;">Catalyst took one look at traditional enterprise software and said: <em>“Why does this have to be so painful to use?”</em></p>
-  <p style="margin-bottom: 12px;">Built by former Customer Success leaders, Catalyst focuses relentlessly on end-user adoption. It integrates directly with your CRM and presents data through clean, intuitive spreadsheets, dynamic notes, and unified account views.</p>
-
-  <div style="overflow-x: auto; margin-top: 16px; margin-bottom: 16px; padding: 16px 20px; background-color: #FAFAFA; border: 1px solid #EAEAEA; border-radius: 10px;">
-    <p style="margin-top: 0; margin-bottom: 12px; font-weight: 700; color: #666666;">Platform Evaluation Breakdown</p>
-    <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.92rem; color: #666666;">
-      <thead>
-        <tr style="border-bottom: 1px solid #E5E5E5;">
-          <th style="padding: 10px 16px 10px 0; font-weight: 700; color: #666666;">✓ PROS</th>
-          <th style="padding: 10px 0 10px 16px; font-weight: 700; color: #666666;">✕ CONS</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr style="border-bottom: 1px solid #EAEAEA;">
-          <td style="padding: 10px 16px 10px 0;">Near-zero learning curve for CSMs</td>
-          <td style="padding: 10px 0 10px 16px;">Less technical depth for modeling</td>
-        </tr>
-        <tr style="border-bottom: 1px solid #EAEAEA;">
-          <td style="padding: 10px 16px 10px 0;">Deep, bi-directional CRM syncing</td>
-          <td style="padding: 10px 0 10px 16px;">Lacks native billing integrations</td>
-        </tr>
-        <tr>
-          <td style="padding: 10px 16px 10px 0;">Highly adopted by front-line reps</td>
-          <td style="padding: 10px 0 10px 16px;">Historically mid-market focused</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <ul style="list-style-type: disc; padding-left: 20px; margin-top: 8px; margin-bottom: 16px; color: #666666;">
-    <li style="margin-bottom: 6px;"><strong style="color: #666666;">The Standout Feature:</strong> Unified Account Views. Your CSMs can take notes, update CRM fields, inspect usage telemetry, and trigger automated plays without ever leaving a single screen.</li>
-    <li style="margin-bottom: 6px;"><strong style="color: #666666;">The Trade-off:</strong> It trades off some of the ultra-deep data modeling capabilities found in platforms like Gainsight or Planhat to maintain simplicity.</li>
-    <li style="margin-bottom: 6px;"><strong style="color: #666666;">Bottom Line:</strong> If your biggest fear is spending six figures on a platform your account managers will actively avoid using, buy Catalyst.</li>
-  </ul>
-
-  <!-- Kapta -->
-  <h3 style="margin-top: 24px; margin-bottom: 8px; color: #666666;"><strong style="color: #666666;">Kapta: The Dedicated Master of Strategic Key Account Management (KAM)</strong></h3>
-  <p style="margin-bottom: 12px;">Kapta is different.</p>
-  <p style="margin-bottom: 12px;">It is not built for high-volume, low-touch SaaS customer support.</p>
-  <p style="margin-bottom: 12px;">It is engineered specifically for true Key Account Management: high-touch, enterprise-level B2B relationships where losing one client tanks the division's numbers.</p>
-
-  <div style="overflow-x: auto; margin-top: 16px; margin-bottom: 16px; padding: 16px 20px; background-color: #FAFAFA; border: 1px solid #EAEAEA; border-radius: 10px;">
-    <p style="margin-top: 0; margin-bottom: 12px; font-weight: 700; color: #666666;">Platform Evaluation Breakdown</p>
-    <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.92rem; color: #666666;">
-      <thead>
-        <tr style="border-bottom: 1px solid #E5E5E5;">
-          <th style="padding: 10px 16px 10px 0; font-weight: 700; color: #666666;">✓ PROS</th>
-          <th style="padding: 10px 0 10px 16px; font-weight: 700; color: #666666;">✕ CONS</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr style="border-bottom: 1px solid #EAEAEA;">
-          <td style="padding: 10px 16px 10px 0;">Purpose-built for true KAM</td>
-          <td style="padding: 10px 0 10px 16px;">Not built for product telemetry</td>
-        </tr>
-        <tr style="border-bottom: 1px solid #EAEAEA;">
-          <td style="padding: 10px 16px 10px 0;">World-class account planning tools</td>
-          <td style="padding: 10px 0 10px 16px;">Zero fit for high-velocity SaaS</td>
-        </tr>
-        <tr>
-          <td style="padding: 10px 16px 10px 0;">Excellent stakeholder mapping</td>
-          <td style="padding: 10px 0 10px 16px;">Outdated visual styling</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <ul style="list-style-type: disc; padding-left: 20px; margin-top: 8px; margin-bottom: 16px; color: #666666;">
-    <li style="margin-bottom: 6px;"><strong style="color: #666666;">The Standout Feature:</strong> KAM Enablement Framework. Native, executive-ready account reviews, tactical SWOT analyses, voice-of-customer capture, and shared success roadmaps.</li>
-    <li style="margin-bottom: 6px;"><strong style="color: #666666;">The Trade-off:</strong> It lacks the automated telemetry ingestion engines of SaaS-first platforms. If you need product usage tracking, this isn't the tool.</li>
-    <li style="margin-bottom: 6px;"><strong style="color: #666666;">Bottom Line:</strong> The premier choice for industrial, manufacturing, professional services, and high-touch enterprise accounts where relationship strategy trumps product telemetry.</li>
-  </ul>
-
-  <!-- Buyer's Decision Framework Intro -->
-  <h3 style="margin-top: 24px; margin-bottom: 8px; color: #666666;"><strong style="color: #666666;">How to Choose Your Weapon: An Unfiltered Buyer's Decision Framework</strong></h3>
-  <p style="margin-bottom: 12px;">Stop looking for the "best" platform.</p>
-  <p style="margin-bottom: 12px;">Look for the platform that matches your team's operational maturity.</p>
-  <p style="margin-bottom: 0;">Ask yourself these three hard questions before you schedule a single demo.</p>
-</section>
-<!-- CS Platform Selection Guide (Drop-in HTML) -->
-<div style="margin-top: 24px; margin-bottom: 20px; padding: 28px; background-color: #FAFAFA; border: 1px solid #EAEAEA; border-radius: 12px; color: #666666;">
-  <p style="margin: 0 0 4px 0; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #888888;">
-    Strategic CS Navigator
-  </p>
-  <h3 style="margin: 0 0 6px 0; font-size: 1.25rem; font-weight: 700; color: #111111;">
-    CS Platform Selection Pathway
-  </h3>
-  <p style="margin: 0 0 20px 0; line-height: 1.65; color: #666666;">
-    Evaluate customer success platforms by telemetry reliance, systems admin capacity, and frontline adoption vs. data depth.
-  </p>
-
-  <!-- Decision Tree Diagram -->
-  <div style="overflow-x: auto; background-color: #FFFFFF; border: 1px solid #EAEAEA; border-radius: 8px; padding: 12px; margin-bottom: 20px;">
-    <svg viewBox="0 0 800 460" style="width: 100%; min-width: 640px; height: auto; display: block;" xmlns="http://www.w3.org/2000/svg">
-      <!-- Edges -->
-      <path d="M 320 80 L 150 160" stroke="#CCCCCC" stroke-width="2" fill="none"/>
-      <text x="208" y="110" fill="#666666" font-size="11" font-weight="700">NO</text>
-
-      <path d="M 480 80 L 580 160" stroke="#CCCCCC" stroke-width="2" fill="none"/>
-      <text x="540" y="110" fill="#111111" font-size="11" font-weight="700">YES</text>
-
-      <path d="M 520 220 L 400 300" stroke="#CCCCCC" stroke-width="2" fill="none"/>
-      <text x="438" y="250" fill="#111111" font-size="11" font-weight="700">YES</text>
-
-      <path d="M 640 220 L 640 300" stroke="#CCCCCC" stroke-width="2" fill="none"/>
-      <text x="650" y="260" fill="#666666" font-size="11" font-weight="700">NO</text>
-
-      <path d="M 580 360 L 510 400" stroke="#CCCCCC" stroke-width="2" fill="none"/>
-      <text x="488" y="380" fill="#666666" font-size="10" font-weight="600">Fast Adoption</text>
-
-      <path d="M 700 360 L 730 400" stroke="#CCCCCC" stroke-width="2" fill="none"/>
-      <text x="726" y="380" fill="#666666" font-size="10" font-weight="600">Deep Data</text>
-
-      <!-- Q1 -->
-      <rect x="280" y="20" width="240" height="60" rx="8" fill="#FAFAFA" stroke="#666666" stroke-width="1.5"/>
-      <text x="400" y="45" fill="#111111" font-size="12" font-weight="700" text-anchor="middle">Do you rely on product</text>
-      <text x="400" y="62" fill="#111111" font-size="12" font-weight="700" text-anchor="middle">telemetry?</text>
-
-      <!-- Kapta -->
-      <rect x="50" y="160" width="200" height="65" rx="8" fill="#F4F4F4" stroke="#888888" stroke-width="1.5"/>
-      <text x="150" y="188" fill="#111111" font-size="14" font-weight="700" text-anchor="middle">Kapta</text>
-      <text x="150" y="206" fill="#666666" font-size="10" text-anchor="middle">Strategic KAM &amp; Planning</text>
-
-      <!-- Q2 -->
-      <rect x="500" y="160" width="240" height="60" rx="8" fill="#FAFAFA" stroke="#666666" stroke-width="1.5"/>
-      <text x="620" y="185" fill="#111111" font-size="12" font-weight="700" text-anchor="middle">Do you have a dedicated</text>
-      <text x="620" y="202" fill="#111111" font-size="12" font-weight="700" text-anchor="middle">systems admin?</text>
-
-      <!-- Gainsight -->
-      <rect x="280" y="300" width="210" height="65" rx="8" fill="#F4F4F4" stroke="#888888" stroke-width="1.5"/>
-      <text x="385" y="328" fill="#111111" font-size="14" font-weight="700" text-anchor="middle">Gainsight</text>
-      <text x="385" y="346" fill="#666666" font-size="10" text-anchor="middle">Enterprise Governance &amp; Scale</text>
-
-      <!-- Q3 -->
-      <rect x="530" y="300" width="220" height="60" rx="8" fill="#FAFAFA" stroke="#666666" stroke-width="1.5"/>
-      <text x="640" y="335" fill="#111111" font-size="12" font-weight="700" text-anchor="middle">What is your top priority?</text>
-
-      <!-- Catalyst -->
-      <rect x="420" y="400" width="170" height="52" rx="8" fill="#F4F4F4" stroke="#888888" stroke-width="1.5"/>
-      <text x="505" y="423" fill="#111111" font-size="13" font-weight="700" text-anchor="middle">Catalyst</text>
-      <text x="505" y="439" fill="#666666" font-size="10" text-anchor="middle">Fast CSM Adoption</text>
-
-      <!-- Planhat -->
-      <rect x="630" y="400" width="160" height="52" rx="8" fill="#F4F4F4" stroke="#888888" stroke-width="1.5"/>
-      <text x="710" y="423" fill="#111111" font-size="13" font-weight="700" text-anchor="middle">Planhat</text>
-      <text x="710" y="439" fill="#666666" font-size="10" text-anchor="middle">Deep Data &amp; Flexibility</text>
-    </svg>
-  </div>
-
-  <!-- Pathway Summary -->
-  <ul style="list-style-type: disc; padding-left: 20px; margin: 0; color: #666666;">
-    <li style="margin-bottom: 8px;"><strong style="color: #666666;">No Product Telemetry → Kapta:</strong> Best for high-touch Key Account Management, stakeholder org charts, and executive account planning.</li>
-    <li style="margin-bottom: 8px;"><strong style="color: #666666;">Telemetry + Dedicated Systems Admin → Gainsight:</strong> Best for large enterprises needing deep customization, rules engines, and heavy governance.</li>
-    <li style="margin-bottom: 8px;"><strong style="color: #666666;">Telemetry + Agile Admin + Fast CSM Adoption → Catalyst:</strong> Best for clean CRM workflows, low learning curve, and rapid frontline adoption.</li>
-    <li style="margin-bottom: 0;"><strong style="color: #666666;">Telemetry + Agile Admin + Deep Data Engine → Planhat:</strong> Best for flexible data models, modern UI, and collaborative customer portals.</li>
-  </ul>
-</div>
-<section class="article-content-section" style="color: #666666;">
-  <h3 style="margin-top: 24px; margin-bottom: 8px; color: #666666;"><strong style="color: #666666;">Audit Your Team Maturity: Are You Fighting Fires or Engineering Growth?</strong></h3>
-  <p style="margin-bottom: 12px;">Be honest.</p>
-  <p style="margin-bottom: 12px;">If your team is currently tracking renewals on a shared spreadsheet and panicking whenever an account threatens to leave, you do not need enterprise automation suites.</p>
-  <p style="margin-bottom: 12px;">You need process hygiene.</p>
-  <p style="margin-bottom: 12px;">Buying a complex platform won't fix broken operations. It will only magnify the chaos.</p>
-  <ul style="list-style-type: disc; padding-left: 20px; margin-top: 8px; margin-bottom: 16px; color: #666666;">
-    <li style="margin-bottom: 6px;"><strong style="color: #666666;">Stage 1: Reactive:</strong> You need basic health visibility, task management, and renewal reminders. (Target: Catalyst)</li>
-    <li style="margin-bottom: 6px;"><strong style="color: #666666;">Stage 2: Operationalized:</strong> You have defined playbooks, clear handoffs, and basic telemetry. You need automation and scale. (Target: Planhat or Totango)</li>
-    <li style="margin-bottom: 6px;"><strong style="color: #666666;">Stage 3: Predictive:</strong> You have dedicated operations teams, enterprise portfolios, and complex customer journeys. You need custom modeling and total platform composability. (Target: Gainsight)</li>
-  </ul>
-
-  <h3 style="margin-top: 24px; margin-bottom: 8px; color: #666666;"><strong style="color: #666666;">Integration Realism: Will It Play Nice With Your Existing CRM and Data Lake?</strong></h3>
-  <p style="margin-bottom: 12px;">Software doesn't fail because the UI looks bad.</p>
-  <p style="margin-bottom: 12px;">It fails because the integrations suck.</p>
-  <p style="margin-bottom: 12px;">Before you sign a contract, pull your data engineers and CRM architects into the room.</p>
-  <p style="margin-bottom: 8px;">Ask the vendor:</p>
-  <p style="margin-bottom: 10px;">1. Is the CRM sync truly bi-directional, and how does it handle custom objects?</p>
-  <p style="margin-bottom: 10px;">2. Can the platform ingest raw product events directly from our data warehouse (Snowflake, BigQuery, Segment) without breaking API limits?</p>
-  <p style="margin-bottom: 12px;">3. What happens when two systems show conflicting data points? Which system serves as the golden source of truth?</p>
-  <p style="margin-bottom: 16px;">If the vendor dances around the answers? Red flag. Move on.</p>
-
-  <h3 style="margin-top: 24px; margin-bottom: 8px; color: #666666;"><strong style="color: #666666;">Time-to-Value vs. Feature Bloat: Avoiding the Six-Month Onboarding Black Hole</strong></h3>
-  <p style="margin-bottom: 12px;">Here’s a dirty little secret of the enterprise software industry:</p>
-  <p style="margin-bottom: 12px;">Up to 30% of enterprise software implementations stall or fail entirely during onboarding.</p>
-  <p style="margin-bottom: 12px;">Six months in, you’re still configuring custom fields.</p>
-  <p style="margin-bottom: 12px;">Your CSMs are frustrated.</p>
-  <p style="margin-bottom: 12px;">Your leadership is questioning the ROI.</p>
-  <p style="margin-bottom: 12px;">Prioritize time-to-value over hypothetical feature completeness.</p>
-  <p style="margin-bottom: 12px;">A platform that goes live in three weeks and solves three core problems will generate vastly more enterprise value than a platform that takes nine months to build and promises to solve fifty.</p>
-  <p style="margin-bottom: 12px;">Speed matters. Momentum is everything.</p>
-
-  <h3 style="margin-top: 24px; margin-bottom: 8px; color: #666666;"><strong style="color: #666666;">The Rollout Playbook: Driving Adoption Without Derailing Your Quarter</strong></h3>
-  <p style="margin-bottom: 12px;">Congratulations. You bought a tool.</p>
-  <p style="margin-bottom: 12px;">Now the real work begins.</p>
-  <p style="margin-bottom: 16px;">Here is how you roll it out to your team without tanking your current quarter’s numbers.</p>
-
-  <h4 style="margin-top: 20px; margin-bottom: 8px; color: #666666;"><strong style="color: #666666;">Step 1: Clean Your Data and Establish the Golden Account Record</strong></h4>
-  <p style="margin-bottom: 12px;">Bad data into a new platform produces automated garbage at enterprise scale.</p>
-  <p style="margin-bottom: 12px;">Do not migrate every legacy custom field you've accumulated over the last seven years.</p>
-  <p style="margin-bottom: 8px;">Ruthlessly purge your fields.</p>
-  <ul style="list-style-type: disc; padding-left: 20px; margin-top: 8px; margin-bottom: 12px; color: #666666;">
-    <li style="margin-bottom: 6px;">Consolidate duplicate accounts.</li>
-    <li style="margin-bottom: 6px;">Enforce strict parent-child account hierarchies.</li>
-    <li style="margin-bottom: 6px;">Verify contract values, start dates, and renewal periods.</li>
-    <li style="margin-bottom: 6px;">Lock in account ownership across the board.</li>
-  </ul>
-  <p style="margin-bottom: 12px;">Establish a single, unassailable source of truth for your commercial baseline.</p>
-  <p style="margin-bottom: 16px;">No debates. No discrepancies.</p>
-
-  <h4 style="margin-top: 20px; margin-bottom: 8px; color: #666666;"><strong style="color: #666666;">Step 2: Define and Enforce One Actionable Health Score</strong></h4>
-  <p style="margin-bottom: 12px;">Resist the temptation to track thirty different health variables.</p>
-  <p style="margin-bottom: 12px;">You will fail. Your team will ignore it.</p>
-  <p style="margin-bottom: 12px;">Start with a single score built on three clear, unambiguous inputs:</p>
-  <p style="margin-bottom: 12px; padding: 12px 16px; background-color: #FAFAFA; border: 1px solid #EAEAEA; border-radius: 8px; font-weight: 600; color: #666666;">
-    Health Score = (0.4 × Product Usage) + (0.3 × Executive Engagement) + (0.3 × Support Health)
-  </p>
-  <ul style="list-style-type: disc; padding-left: 20px; margin-top: 8px; margin-bottom: 12px; color: #666666;">
-    <li style="margin-bottom: 6px;"><strong style="color: #666666;">Usage:</strong> Did active seats trend up or down over the past 30 days?</li>
-    <li style="margin-bottom: 6px;"><strong style="color: #666666;">Engagement:</strong> Has the primary economic buyer responded to an email or joined a call in the last 45 days?</li>
-    <li style="margin-bottom: 6px;"><strong style="color: #666666;">Support:</strong> Are there any unresolved priority-one tickets open right now?</li>
-  </ul>
-  <p style="margin-bottom: 12px;">That's it.</p>
-  <p style="margin-bottom: 8px;">Tie this score directly to mandatory, operational plays:</p>
-  <ul style="list-style-type: disc; padding-left: 20px; margin-top: 8px; margin-bottom: 12px; color: #666666;">
-    <li style="margin-bottom: 6px;">If the score drops below 60: The Account Director runs the "Churn Intervention Play" within 48 hours.</li>
-    <li style="margin-bottom: 6px;">If the score sits above 85 for two consecutive months: The AE runs the "Expansion Discovery Play."</li>
-  </ul>
-  <p style="margin-bottom: 16px;">Clear inputs. Definite actions. Zero guesswork.</p>
-
-  <h4 style="margin-top: 20px; margin-bottom: 8px; color: #666666;"><strong style="color: #666666;">Step 3: Run Pilot Expansion Plays on Your Top 20% Accounts</strong></h4>
-  <p style="margin-bottom: 12px;">Do not boil the ocean.</p>
-  <p style="margin-bottom: 12px;">Roll out the software to a hand-picked pilot group: your top two account managers managing your top 20% most valuable accounts.</p>
-  <p style="margin-bottom: 12px;">Let them run live whitespace mapping.</p>
-  <p style="margin-bottom: 12px;">Have them map the organizational charts.</p>
-  <p style="margin-bottom: 12px;">Deploy expansion pipeline targets based on actual product telemetry and capacity tracking.</p>
-  <p style="margin-bottom: 12px;">Refine the playbooks. Fix the operational hitches. Celebrate the initial expansion wins publicly on your team calls.</p>
-  <p style="margin-bottom: 12px;">Let the rest of your organization see the pilot team smashing their expansion targets.</p>
-  <p style="margin-bottom: 12px;">Create internal demand.</p>
-  <p style="margin-bottom: 12px;">Adoption isn't driven by executive mandates.</p>
-  <p style="margin-bottom: 16px;">It’s driven by results.</p>
-
-  <h3 style="margin-top: 24px; margin-bottom: 8px; color: #666666;"><strong style="color: #666666;">Locking Down the Baseline: Your Next Move for Account Domination</strong></h3>
-  <p style="margin-bottom: 12px;">Let's wrap this up.</p>
-  <p style="margin-bottom: 12px;">The era of easy, venture-subsidized growth is over.</p>
-  <p style="margin-bottom: 12px;">You cannot afford to treat existing accounts like passive annuity checks.</p>
-  <p style="margin-bottom: 12px;">They are the engine of your business.</p>
-  <p style="margin-bottom: 12px;">Every percentage point you claw back from churn drops straight to your bottom line. Every expansion dollar costs a fraction of an acquisition dollar.</p>
-  <p style="margin-bottom: 12px;">You have the landscape. You have the strategic framework. You have the rollout playbook.</p>
-  <p style="margin-bottom: 12px;">Audit your stack.</p>
-  <p style="margin-bottom: 12px;">Diagnose where your customer revenue is leaking.</p>
-  <p style="margin-bottom: 12px;">Pick the tool that matches your maturity, align your operational plays, and turn your account management team into an unstoppable retention and expansion machine.</p>
-  <p style="margin-bottom: 24px;">No more excuses. Go execute.</p>
-
-  <!-- Closing CTA Block -->
   <div style="margin-top: 32px; padding: 28px 32px; background-color: #FAFAFA; border: 1px solid #EAEAEA; border-radius: 12px;">
     <h3 style="margin-top: 0; margin-bottom: 10px; font-size: 1.15rem; color: #111111;">
       <strong>Stop Leaving Expansion Revenue to Chance</strong>
     </h3>
     <p style="margin-bottom: 12px; line-height: 1.65; color: #666666;">
-      Buying the right customer success software is only half the battle—implementing crisp data hygiene, actionable health scoring, and scalable playbooks is where growth actually happens.
-    </p>
-    <p style="margin-bottom: 16px; line-height: 1.65; color: #666666;">
       Whether you need to audit your team’s maturity, fix your technical SEO and content architecture, or design high-impact growth frameworks that convert, I help B2B teams turn operational chaos into predictable revenue.
     </p>
-    <ul style="list-style-type: disc; padding-left: 20px; margin-top: 8px; margin-bottom: 0; color: #666666;">
-      <li style="margin-bottom: 8px;">
-        <strong style="color: #111111;">🔍 Claim Your Professional Instagram Audit:</strong> Get a detailed breakdown of what’s holding your profile back.
-      </li>
-      <li style="margin-bottom: 0;">
-        <strong style="color: #111111;">📈 Explore Custom Social Media Management:</strong> Hands-off strategy, content creation, and execution designed for growth.
-      </li>
-    </ul>
+    <p style="margin-bottom: 0; line-height: 1.65; color: #666666;">
+      👉 <a href="https://zcal.co/digitalpractises/60min" target="_blank" rel="noopener noreferrer" style="color: #111111; font-weight: 700; text-decoration: underline; text-underline-offset: 4px;">
+        Book a 1:1 Growth &amp; Retention Strategy Call
+      </a>
+    </p>
   </div>
 </section>
-
                     `
                 },
                 'b2b-pipeline-playbook': {
@@ -2443,40 +2711,21 @@
                     excerpt: 'Aligning LinkedIn & Instagram thought leadership, 1:1 DM lead acceleration, and C-suite revenue metrics for modern B2B teams.',
                     body: `
                         <section class="article-content-section" style="color: #666666;">
-  <p style="margin-bottom: 12px;">In the modern B2B landscape, the decision-making process has shifted dramatically. B2B buyers no longer rely on traditional cold sales pitches or static corporate PDFs; instead, they conduct independent research across digital channels long before ever booking a discovery call.</p>
+  <p style="margin-bottom: 12px;">In the modern B2B landscape, buyers conduct independent research across digital channels long before ever booking a discovery call. To build a predictable sales pipeline, businesses need a modernized strategy that combines inbound content, proactive social listening, and executive-level reporting.</p>
 
-  <p style="margin-bottom: 12px;">However, many B2B companies still struggle to see a clear return on investment from their online marketing. They publish generic corporate updates, chase short-lived viral trends, and report on vanity metrics like impressions rather than bottom-line revenue.</p>
-
-  <p style="margin-bottom: 16px;">To build a predictable sales pipeline, businesses need a modernized strategy that combines inbound content, proactive social listening, and executive-level reporting.</p>
-
-  <!-- Section 1 -->
   <h3 style="margin-top: 24px; margin-bottom: 8px; color: #666666;"><strong style="color: #666666;">1. Shift from Content Volume to Content Value</strong></h3>
-  <p style="margin-bottom: 12px;">Publishing daily updates for the sake of staying active rarely converts high-value B2B decision-makers. B2B clients do not buy based on entertaining memes or unpolished volume; they purchase based on <strong style="color: #666666;">credibility, brand authority, and clear problem-solving</strong>.</p>
   <ul style="list-style-type: disc; padding-left: 20px; margin-top: 8px; margin-bottom: 16px; color: #666666;">
-    <li style="margin-bottom: 6px;"><strong style="color: #666666;">Focus on Buyer Personas:</strong> Build every asset around the specific challenges, identifiers, and goals of your primary buyer persona.</li>
-    <li style="margin-bottom: 6px;"><strong style="color: #666666;">Leverage Original Insights:</strong> Industry data shows that original content and distinct brand voices are the primary drivers of audience trust and distinctiveness.</li>
-    <li style="margin-bottom: 6px;"><strong style="color: #666666;">Map Content to the Buyer's Journey:</strong> Structure your content to guide prospects through every stage of their evaluation:
-      <ul style="list-style-type: circle; padding-left: 20px; margin-top: 6px; margin-bottom: 4px; color: #666666;">
-        <li style="margin-bottom: 4px;"><strong style="color: #666666;">Awareness Stage:</strong> Educational articles, framework guides, and industry analyses.</li>
-        <li style="margin-bottom: 4px;"><strong style="color: #666666;">Consideration Stage:</strong> Solution breakdowns, customer success stories, and deep-dive webinars.</li>
-        <li style="margin-bottom: 0;"><strong style="color: #666666;">Decision Stage:</strong> Direct product comparisons, ROI calculators, and personalized demos.</li>
-      </ul>
-    </li>
+    <li style="margin-bottom: 6px;"><strong style="color: #666666;">Awareness Stage:</strong> Educational articles, framework guides, and industry analyses.</li>
+    <li style="margin-bottom: 6px;"><strong style="color: #666666;">Consideration Stage:</strong> Solution breakdowns, customer success stories, and deep-dive webinars.</li>
+    <li style="margin-bottom: 6px;"><strong style="color: #666666;">Decision Stage:</strong> Direct product comparisons, ROI calculators, and personalized demos.</li>
   </ul>
 
-  <!-- Section 2 -->
   <h3 style="margin-top: 24px; margin-bottom: 8px; color: #666666;"><strong style="color: #666666;">2. Turn Community Management into a Lead Acceleration Channel</strong></h3>
-  <p style="margin-bottom: 12px;">In B2B marketing, response time directly impacts buyer conversion. Prospects frequently reach out via direct messages or comment sections to evaluate a company's responsiveness before committing to a commercial relationship.</p>
   <p style="margin-bottom: 12px; padding: 12px 16px; background-color: #FAFAFA; border: 1px solid #EAEAEA; border-radius: 8px; color: #666666;">
     <strong style="color: #666666;">Key Insight:</strong> Industry research indicates that <strong style="color: #666666;">73% of consumers and decision-makers will switch to a competitor</strong> if a brand fails to respond to their queries on social platforms.
   </p>
-  <p style="margin-bottom: 16px;">Treating social channels and community management as a direct 1:1 sales acceleration layer ensures that inbound inquiries, prospect comments, and strategic mentions are handled rapidly, protecting brand reputation and driving conversions.</p>
 
-  <!-- Section 3 -->
   <h3 style="margin-top: 24px; margin-bottom: 8px; color: #666666;"><strong style="color: #666666;">3. Translate Marketing Metrics into C-Suite Language</strong></h3>
-  <p style="margin-bottom: 12px;">One of the largest disconnects between marketing teams and business executives is metric alignment. While internal marketing workflows often track posting efficiency or surface-level engagements, executives require proof of business impact.</p>
-  <p style="margin-bottom: 12px;">Over <strong style="color: #666666;">65% of marketing leaders</strong> state that demonstrating how campaigns tie directly to business goals is critical for securing marketing budget.</p>
-
   <div style="overflow-x: auto; margin-top: 16px; margin-bottom: 16px; padding: 16px 20px; background-color: #FAFAFA; border: 1px solid #EAEAEA; border-radius: 10px;">
     <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.92rem; color: #666666;">
       <thead>
@@ -2502,43 +2751,10 @@
     </table>
   </div>
 
-  <p style="margin-bottom: 16px;">By building executive dashboards focused on pipeline attribution, customer acquisition cost reduction, and audience growth velocity, strategic marketers can secure buy-in and scale their initiatives effectively.</p>
-
-  <!-- Section 4 -->
-  <h3 style="margin-top: 24px; margin-bottom: 8px; color: #666666;"><strong style="color: #666666;">4. Optimize Operations with Purposeful AI Integration</strong></h3>
-  <p style="margin-bottom: 12px;">Artificial Intelligence has transitioned from an experimental novelty to an operational foundation. Over <strong style="color: #666666;">97% of marketing leaders</strong> expect marketers to possess AI fluency in their workflows.</p>
-  <p style="margin-bottom: 8px;">However, elite B2B strategies do not use AI to generate low-quality, fully automated posts. Instead, AI is deployed to strip away administrative friction:</p>
-  <ul style="list-style-type: disc; padding-left: 20px; margin-top: 8px; margin-bottom: 24px; color: #666666;">
-    <li style="margin-bottom: 6px;"><strong style="color: #666666;">Social Listening &amp; Market Research:</strong> Digesting large audience datasets to spot emerging industry pain points.</li>
-    <li style="margin-bottom: 6px;"><strong style="color: #666666;">Workflow Efficiency:</strong> Drafting strategic content briefs, generating metadata, and repurposing long-form content across multiple platforms.</li>
-    <li style="margin-bottom: 6px;"><strong style="color: #666666;">Human-Led Strategy:</strong> Freeing up time for human strategists to focus on high-impact creative direction, brand positioning, and executive relationship-building.</li>
-  </ul>
-
-  <!-- CTA Block -->
   <div style="margin-top: 28px; padding: 28px 32px; background-color: #FAFAFA; border: 1px solid #EAEAEA; border-radius: 12px;">
     <h3 style="margin-top: 0; margin-bottom: 10px; font-size: 1.15rem; color: #111111;">
       <strong>Ready to Transform Your B2B Digital Presence into a Predictable Revenue Engine?</strong>
     </h3>
-    <p style="margin-bottom: 16px; line-height: 1.65; color: #666666;">
-      Executing a high-converting B2B digital strategy requires market research, content planning, consistent execution, and data-driven optimization—taking significant time and energy away from managing core operations.
-    </p>
-
-    <h4 style="margin-top: 18px; margin-bottom: 8px; font-size: 1rem; color: #111111;">
-      <strong>That is where I step in.</strong>
-    </h4>
-    <p style="margin-bottom: 16px; line-height: 1.65; color: #666666;">
-      As a dedicated <strong style="color: #111111;">Social Media Strategist</strong>, I take the operational burden completely off your shoulders. From conducting deep market research and crafting tailored content strategies to managing scheduling, execution, and executive ROI reporting—I help online creators, agencies, and businesses build a consistent, authority-building, and revenue-generating online presence.
-    </p>
-
-    <h4 style="margin-top: 18px; margin-bottom: 8px; font-size: 1rem; color: #111111;">
-      <strong>How We Can Work Together:</strong>
-    </h4>
-    <ul style="list-style-type: disc; padding-left: 20px; margin-top: 8px; margin-bottom: 18px; color: #666666;">
-      <li style="margin-bottom: 6px;"><strong style="color: #111111;">Strategic Social Media Management:</strong> End-to-end strategy, content scheduling, market research, and multi-channel execution.</li>
-      <li style="margin-bottom: 6px;"><strong style="color: #111111;">B2B Position &amp; Content Audits:</strong> Identifying gaps in your current marketing funnel and repositioning your brand for premium conversions.</li>
-      <li style="margin-bottom: 6px;"><strong style="color: #111111;">Executive Dashboard &amp; ROI Setup:</strong> Streamlining your reporting to track metrics that matter to leadership and your bottom line.</li>
-    </ul>
-
     <p style="margin-bottom: 0; line-height: 1.65; color: #666666;">
       👉 <a href="https://zcal.co/digitalpractises/60min" target="_blank" rel="noopener noreferrer" style="color: #111111; font-weight: 700; text-decoration: underline; text-underline-offset: 4px;">
         Click Here to Book Your Strategic Discovery Call
@@ -2565,7 +2781,7 @@
 
             menuBtn.addEventListener('click', () => setMenuState(!isMenuOpen));
 
-            // 5. Client-Side Hash Router (Home, Services, Work, Blog, Contact, Articles, Legal)
+            // 5. Client-Side Hash Router
             const homeView = document.getElementById('view-home');
             const dynamicView = document.getElementById('view-dynamic');
             const dynamicContainer = document.getElementById('dynamic-view-container');
@@ -2630,7 +2846,7 @@
                                 <p class="text-xs text-muted">${art.date} • By Doruk Adakoğlu</p>
                             </div>
 
-                            <div class="space-y-5 text-base text-mutedDark leading-[1.75] bg-white p-7 sm:p-10 rounded-[16px] border border-neutral-200">
+                            <div class="space-y-5 text-base text-mutedDark leading-[1.75] bg-[#873ec7] p-7 sm:p-10 rounded-[16px] border border-neutral-200">
                                 ${art.body}
                                 <div class="mt-8 p-6 rounded-[12px] bg-[#0F0F0F] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                                     <div>
@@ -2660,11 +2876,11 @@
                                 ${keys.map(k => {
                                     const cs = caseStudies[k];
                                     return `
-                                        <div class="p-7 rounded-[16px] border border-neutral-200 bg-white flex flex-col justify-between space-y-5">
+                                        <div class="p-7 rounded-[16px] border border-neutral-200 bg-[#0D0D0F] flex flex-col justify-between space-y-5">
                                             <div class="space-y-2.5">
                                                 <div class="text-[11px] font-semibold uppercase tracking-widest text-muted">${cs.tag}</div>
                                                 <h2 class="font-display text-2xl font-semibold text-ink">${cs.title}</h2>
-                                                <div class="inline-block text-xs font-semibold px-3 py-1 rounded-full bg-neutral-100 text-ink">${cs.metric}</div>
+                                                <div class="mt-2 inline-block text-xs font-semibold px-3 py-1 rounded-full bg-[#FFFFF]/20 border border-[#9d79bc]/45 text-[#FFFFFF]">${cs.metric}</div>
                                                 <p class="text-sm text-mutedDark leading-relaxed pt-1">${cs.summary}</p>
                                             </div>
                                             <button type="button" data-open-case="${k}" class="btn-rect-dark self-start cursor-pointer">
@@ -2742,48 +2958,18 @@
                                        <p style="color: #666666;">DigitalPractises ("we," "our," or "us") operates as an independent consultancy specializing in digital content creation, social media management, and brand strategy. This Privacy Policy details how we handle the personal information and sensitive data collected from visitors, prospects, and onboarding clients.</p>
 <section class="privacy-policy-section" style="color: #666666;">
   <h3 style="margin-top: 24px; margin-bottom: 8px; color: #666666;"><strong style="color: #666666;">Information We Collect</strong></h3>
-  <p style="color: #666666;">We collect personal context details strictly necessary to provide our premium services, evaluate discovery inquiries, and automate post-purchase workflows. This includes:</p>
   <ul style="list-style-type: disc; padding-left: 20px; margin-top: 8px; margin-bottom: 8px; color: #666666;">
     <li><strong style="color: #666666;">Discovery Data:</strong> Names, company names, emails, and social media analytics provided voluntarily via our onboarding forms and questionnaires.</li>
-    <li><strong style="color: #666666;">Scheduling Log:</strong> Information entered when booking strategy sessions or strategy assessments through our digital calendar system (zcal).</li>
+    <li><strong style="color: #666666;">Scheduling Log:</strong> Information entered when booking strategy sessions through zcal.</li>
     <li><strong style="color: #666666;">Technical Data:</strong> Standard website performance data collected via analytics to track visitor-to-lead patterns.</li>
   </ul>
-
-  <h3 style="margin-top: 24px; margin-bottom: 8px; color: #666666;"><strong style="color: #666666;">How We Use Your Data</strong></h3>
-  <p style="color: #666666;">Your personal data is used solely to enhance your client experience and streamline execution. We explicitly use it to:</p>
-  <ul style="list-style-type: disc; padding-left: 20px; margin-top: 8px; margin-bottom: 8px; color: #666666;">
-    <li>Build target persona profiles and content calendar matrices for your brand.</li>
-    <li>Automate your onboarding confirmation pipelines and deliver service updates.</li>
-    <li>Communicate with you directly for performance updates and monthly analytical breakdowns.</li>
-  </ul>
-
-  <h3 style="margin-top: 24px; margin-bottom: 8px; color: #666666;"><strong style="color: #666666;">Third-Party Software and Integrations</strong></h3>
-  <p style="color: #666666;">To protect your sensitive business records and ensure a frictionless client experience, we integrate with highly secure, industry-standard third-party tools. Your data passes securely through:</p>
-  <ul style="list-style-type: disc; padding-left: 20px; margin-top: 8px; margin-bottom: 12px; color: #666666;">
-    <li><strong style="color: #666666;">Automation Infrastructure:</strong> Make.com for workflow triggers.</li>
-    <li><strong style="color: #666666;">Onboarding Forms:</strong> Google Forms for secure brand asset collection.</li>
-    <li><strong style="color: #666666;">Booking Management:</strong> zcal for real-time strategy scheduling conflict checks.</li>
-  </ul>
-
   <p style="color: #666666;">We do not sell, trade, or distribute your personal or corporate data to unauthorized third parties.</p>
 </section>`
-                                    : `<p> Welcome to DigitalPractises. By browsing this website, viewing our professional strategy portfolio, or utilizing our automated onboarding pipelines, you agree to comply with and be bound by the following Terms and Conditions.</p>
-
+                                    : `<p>Welcome to DigitalPractises. By browsing this website, viewing our professional strategy portfolio, or utilizing our automated onboarding pipelines, you agree to comply with and be bound by these Terms of Service.</p>
   <h4><strong>Intellectual Property Rights</strong></h4>
-  <p>All original multimedia assests, copywriting, layout structures, pricing strategies, framework mockups, and step-by-step guides showcased on this platform are the sole intellectual property of DigitalPractises.</p>
-  <ul>
-    <li><strong>Usage Boundaries:</strong> You are granted a limited license to review our public portfolio assests. You may not duplicate, rip, or redistribute our conversion copy or brand frameworks for commercial gain without express written consent.</li>
-  </ul>
-
-  <h4><strong>Acceptable Platform Use</strong></h4>
-  <p>By using our intake portals or strategy calendar links, you agree to:</p>
-  <ul>
-    <li>Provide entirely accurate personal contact details, website URLs, and company metrics.</li>
-    <li>Refrain from any malicious script execution, bot scanning, or system disruption.</li>
-  </ul>
-
+  <p>All original multimedia assets, copywriting, layout structures, pricing strategies, framework mockups, and step-by-step guides showcased on this platform are the sole intellectual property of DigitalPractises.</p>
   <h4><strong>Limitation of Liability</strong></h4>
-  <p>DigitalPractises delivers end-to-end digital content planning and active community cultivation. While we provide contextualized performance summaries and audit data using reliable methods, we do not guarantee specific downstream revenue milestones or metric multipliers, as real-time performance depends heavily on shifting consumer audience behavior and baseline network algorithm updates. </p>`
+  <p>DigitalPractises delivers end-to-end digital content planning and active community cultivation. While we provide contextualized performance summaries and audit data using reliable methods, we do not guarantee specific downstream revenue milestones or metric multipliers.</p>`
                                 }
                             </div>
                         </div>
@@ -2854,26 +3040,9 @@
                 }
             });
 
-            // Initialize route on load
             const initialRoute = (window.location.hash || '').replace(/^#/, '');
             if (initialRoute && initialRoute !== 'home') {
                 navigateTo(initialRoute, false);
-            }
-
-            // 6. Smooth Scroll Reveal Observer
-            const revealEls = document.querySelectorAll('.reveal-block');
-            if ('IntersectionObserver' in window) {
-                const observer = new IntersectionObserver((entries) => {
-                    entries.forEach(entry => {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.add('is-visible');
-                            observer.unobserve(entry.target);
-                        }
-                    });
-                }, { threshold: 0.1 });
-                revealEls.forEach(el => observer.observe(el));
-            } else {
-                revealEls.forEach(el => el.classList.add('is-visible'));
             }
         } catch (err) {
             console.error('Initialization error:', err);
