@@ -3,7 +3,7 @@ title: How to Build a Sustainable Network Marketing Strategy in the Digital Age
 slug: network-marketing-strategy-guide
 date: 2026-12-17
 category: STRATEGY
-thumbnail: /media/network-marketing-strategy.jpg
+thumbnail: /public/media/network-marketing-strategy.jpg
 excerpt: ''
 ---
 
@@ -37,7 +37,7 @@ Search engines and social platforms reward helpful, specific answers to real que
 - **Behind-the-scenes operational notes:** Share how you organize your week, track follow-ups, and support customers ethically.
 - **Clear calls to action:** Invite readers to download a checklist, watch a short walkthrough, or ask a question without forcing an immediate sign-up.
 
-![Hands typing on a laptop keyboard while editing a blog post about promoting new posts, featuring a latte and dessert photo on screen and a colorful blurred screen in the background](/media/writing-blog-post-network-marketing-strategy.jpg "Writing and Promoting a Blog Post for Network Marketing Strategy")
+![Hands typing on a laptop keyboard while editing a blog post about promoting new posts, featuring a latte and dessert photo on screen and a colorful blurred screen in the background](/public/media/writing-blog-post-network-marketing-strategy.jpg "Writing and Promoting a Blog Post for Network Marketing Strategy")
 
 ### 3. Systematize Follow-Ups and Onboarding
 
