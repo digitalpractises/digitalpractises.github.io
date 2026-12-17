@@ -1,5 +1,6 @@
 ---
 title: How to Build a Sustainable Network Marketing Strategy in the Digital Age
+slug: /network-marketing-strategy-guide
 date: 2026-12-17
 category: STRATEGY
 thumbnail: /media/network-marketing-strategy.jpg
