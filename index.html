@@ -2669,7 +2669,7 @@ body:not(.article-view) .text-ink,
                     `
                 }
             };
-            
+            window.articles = articles;
 
             // 4. Full-Screen Rotating Circular Menu Toggle
             const menuBtn = document.getElementById('circular-menu-btn');
@@ -2717,7 +2717,7 @@ body:not(.article-view) .text-ink,
                                     };
                                     return keys.map(k => {
                                         const a = articles[k];
-                                        const thumbSrc = articleImages[k] || 'assests/blog-1.jpg';
+                                        const thumbSrc = a.thumbnail || articleImages[k] || 'assests/blog-1.jpg';
                                         return `
                                             <article class="group p-6 rounded-[16px] border border-neutral-200 bg-white flex flex-col justify-between hover:border-ink transition-colors">
                                                 <div>
@@ -2772,7 +2772,7 @@ body:not(.article-view) .text-ink,
                                         'account-management-retention': 'assests/blog-4.jpg',
                                         'b2b-pipeline-playbook': 'assests/blog-5.jpg'
                                     };
-                                    const heroImg = articleImages[slug] || 'assests/blog-1.jpg';
+                                    const heroImg = art.thumbnail || articleImages[slug] || 'assests/blog-1.jpg';
                                     return `
                                         <div class="w-full aspect-[16/9] rounded-[16px] overflow-hidden bg-[#0D0D0F] border border-white/10 mt-6">
                                             <img src="${heroImg}" alt="${art.title}" class="w-full h-full object-cover brightness-95 contrast-95" />
@@ -2985,63 +2985,70 @@ body:not(.article-view) .text-ink,
     </script>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 <script>
-  (async function syncSveltiaPosts() {
-    const owner = "digitalpractises";
-    const repo = "digitalpractises.github.io";
-    const folderPath = "content/posts";
+    (async function syncSveltiaPosts() {
+        const owner = "digitalpractises";
+        const repo = "digitalpractises.github.io";
+        const folderPath = "content/posts";
 
-    if (typeof articles === "undefined") return;
+        if (!window.articles) return;
 
-    function parseFrontmatter(raw) {
-      const match = raw.match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n?([\s\S]*)$/);
-      if (!match) return { meta: {}, body: raw };
+        function parseFrontmatter(raw) {
+            const match = raw.match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n?([\s\S]*)$/);
+            if (!match) return { meta: {}, body: raw };
 
-      const meta = {};
-      match[1].split(/\r?\n/).forEach((line) => {
-        const idx = line.indexOf(":");
-        if (idx === -1) return;
-        const key = line.slice(0, idx).trim();
-        const value = line.slice(idx + 1).trim().replace(/^["']|["']$/g, "");
-        if (key) meta[key] = value;
-      });
+            const meta = {};
+            match[1].split(/\r?\n/).forEach((line) => {
+                const idx = line.indexOf(":");
+                if (idx === -1) return;
+                const key = line.slice(0, idx).trim();
+                const value = line.slice(idx + 1).trim().replace(/^["']|["']$/g, "");
+                if (key) meta[key] = value;
+            });
 
-      return { meta, body: match[2] };
-    }
+            return { meta, body: match[2] };
+        }
 
-    try {
-      const apiRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${folderPath}`);
-      if (!apiRes.ok) return;
+        function normalizeMediaPath(path) {
+            if (!path) return "";
+            return path.startsWith("public/") ? "/" + path : path;
+        }
 
-      const items = await apiRes.json();
-      const mdFiles = items.filter((item) => item.type === "file" && item.name.endsWith(".md"));
-      if (mdFiles.length === 0) return;
+        try {
+            const apiRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${folderPath}`);
+            if (!apiRes.ok) return;
 
-      for (const file of mdFiles) {
-        const mdRes = await fetch(file.download_url);
-        if (!mdRes.ok) continue;
+            const items = await apiRes.json();
+            const mdFiles = items.filter((item) => item.type === "file" && item.name.endsWith(".md"));
+            if (mdFiles.length === 0) return;
 
-        const rawText = await mdRes.text();
-        const { meta, body } = parseFrontmatter(rawText);
-        const slug = file.name.replace(/\.md$/, "");
-        const normalizedBody = body.replace(/\]\(public\/media\//g, "](/public/media/");
-        const htmlContent = typeof marked !== "undefined" ? marked.parse(normalizedBody) : normalizedBody;
+            for (const file of mdFiles) {
+                const mdRes = await fetch(file.download_url);
+                if (!mdRes.ok) continue;
 
-        articles[slug] = {
-          category: (meta.category || "BLOG").toUpperCase(),
-          title: meta.title || slug,
-          date: meta.date || "",
-          excerpt: meta.excerpt || normalizedBody.replace(/[#*_`>[\]()-]/g, "").trim().slice(0, 150),
-          thumbnail: meta.thumbnail || "",
-          body: `<section class="article-content-section" style="color: #666666;">${htmlContent}</section>`
-        };
-      }
+                const rawText = await mdRes.text();
+                const { meta, body } = parseFrontmatter(rawText);
+                const slug = file.name.replace(/\.md$/, "");
+                const normalizedBody = body.replace(/\]\(public\/media\//g, "](/public/media/");
+                const htmlContent = typeof marked !== "undefined" ? marked.parse(normalizedBody) : normalizedBody;
 
-      // Call your page's existing list/card render function here if it doesn't re-read `articles` automatically:
-      // e.g. if (typeof renderBlogPosts === "function") renderBlogPosts();
-    } catch (err) {
-      console.error("Sveltia CMS sync error:", err);
-    }
-  })();
+                window.articles[slug] = {
+                    category: (meta.category || "BLOG").toUpperCase(),
+                    title: meta.title || slug,
+                    date: meta.date || "",
+                    excerpt: meta.excerpt || normalizedBody.replace(/[#*_`>[\]()-]/g, "").trim().slice(0, 150),
+                    thumbnail: normalizeMediaPath(meta.thumbnail || meta.image || ""),
+                    body: `<section class="article-content-section" style="color: #666666;">${htmlContent}</section>`
+                };
+            }
+
+            const currentRoute = (window.location.hash || "").replace(/^#/, "");
+            if (typeof renderDynamicView === "function" && (currentRoute === "blog" || currentRoute.startsWith("article/"))) {
+                renderDynamicView(currentRoute);
+            }
+        } catch (err) {
+            console.error("Sveltia CMS sync error:", err);
+        }
+    })();
 </script>
 </body>
 </html>
