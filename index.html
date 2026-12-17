@@ -3011,9 +3011,13 @@ body:not(.article-view) .text-ink,
         }
 
         function normalizeMediaPath(path) {
-            if (!path) return "";
-            return path.startsWith("public/") ? "/" + path : path;
-        }
+    if (!path) return "";
+    if (/^https?:\/\//i.test(path)) return path;
+    const cleaned = path.replace(/^\.?\//, "");
+    if (cleaned.startsWith("public/")) return "/" + cleaned;
+    if (cleaned.startsWith("media/")) return "/public/" + cleaned;
+    return "/" + cleaned;
+}
 
         try {
             const apiRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${folderPath}`);
