@@ -2717,20 +2717,22 @@ body:not(.article-view) .text-ink,
                                     };
                                     return keys.map(k => {
                                         const a = articles[k];
-                                        const thumbSrc = a.thumbnail || articleImages[k] || 'assests/blog-1.jpg';
+                                        const thumbSrc = a.thumbnail || articleImages[k] || '';
                                         return `
                                             <article class="group p-6 rounded-[16px] border border-neutral-200 bg-white flex flex-col justify-between hover:border-ink transition-colors">
                                                 <div>
-                                                    <a href="#article/${k}" data-route="article/${k}" class="block">
-                                                        <div class="w-full aspect-[16/10] rounded-[12px] overflow-hidden bg-[#0D0D0F] border border-white/10 mb-5">
-                                                            <img src="${thumbSrc}" alt="${a.title}" class="w-full h-full object-cover brightness-95 contrast-95 transition-transform duration-500 group-hover:scale-105" />
-                                                        </div>
-                                                    </a>
+                                                    ${thumbSrc ? `
+    <a href="#article/${k}" data-route="article/${k}" class="block">
+        <div class="w-full aspect-[16/10] rounded-[12px] overflow-hidden bg-[#0D0D0F] border border-white/10 mb-5">
+            <img src="${thumbSrc}" alt="${a.title}" class="w-full h-full object-cover brightness-95 contrast-95 transition-transform duration-500 group-hover:scale-105" />
+        </div>
+    </a>
+` : ''}
                                                     <span class="inline-block border border-[#D4D4D4] rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.05em] text-ink mb-4">${a.category}</span>
                                                     <h2 class="font-display text-xl font-semibold text-ink leading-snug mb-3">
                                                         <a href="#article/${k}" data-route="article/${k}" class="hover:opacity-75 transition-opacity">${a.title}</a>
                                                     </h2>
-                                                    <p class="text-sm text-mutedDark leading-relaxed mb-6">${a.excerpt}</p>
+                                                    <p class="text-sm text-mutedDark leading-relaxed mb-6 break-words">${a.excerpt}</p>
                                                 </div>
                                                 <div class="flex items-center justify-between pt-4 border-t border-neutral-100">
                                                     <span class="text-xs text-muted">${a.date}</span>
@@ -2772,12 +2774,12 @@ body:not(.article-view) .text-ink,
                                         'account-management-retention': 'assests/blog-4.jpg',
                                         'b2b-pipeline-playbook': 'assests/blog-5.jpg'
                                     };
-                                    const heroImg = art.thumbnail || articleImages[slug] || 'assests/blog-1.jpg';
-                                    return `
-                                        <div class="w-full aspect-[16/9] rounded-[16px] overflow-hidden bg-[#0D0D0F] border border-white/10 mt-6">
-                                            <img src="${heroImg}" alt="${art.title}" class="w-full h-full object-cover brightness-95 contrast-95" />
-                                        </div>
-                                    `;
+                                    const heroImg = art.thumbnail || articleImages[slug] || '';
+                                    return heroImg ? `
+                                    <div class="w-full aspect-[16/9] rounded-[16px] overflow-hidden bg-[#0D0D0F] border border-white/10 mt-6">
+                                    <img src="${heroImg}" alt="${art.title}" class="w-full h-full object-cover brightness-95 contrast-95" />
+                                </div>
+                            ` : '';
                                 })()}
                             </div>
 
@@ -3031,11 +3033,17 @@ body:not(.article-view) .text-ink,
                 const normalizedBody = body.replace(/\]\(public\/media\//g, "](/public/media/");
                 const htmlContent = typeof marked !== "undefined" ? marked.parse(normalizedBody) : normalizedBody;
 
+             const cleanExcerptText = normalizedBody
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/[#*_`>~-]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
                 window.articles[slug] = {
                     category: (meta.category || "BLOG").toUpperCase(),
                     title: meta.title || slug,
                     date: meta.date || "",
-                    excerpt: meta.excerpt || normalizedBody.replace(/[#*_`>[\]()-]/g, "").trim().slice(0, 150),
+                    excerpt: meta.excerpt || cleanExcerptText.slice(0, 140),
                     thumbnail: normalizeMediaPath(meta.thumbnail || meta.image || ""),
                     body: `<section class="article-content-section" style="color: #666666;">${htmlContent}</section>`
                 };
