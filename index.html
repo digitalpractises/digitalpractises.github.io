@@ -2932,19 +2932,19 @@ body:not(.article-view) .text-ink,
                                 </div>
                                 <a href="#home" data-route="home" class="btn-rect-dark"><span>← Back to Home</span></a>
                             </div>
-                            <div class="p-7 sm:p-10 rounded-[16px] border border-neutral-200 bg-white space-y-4 text-sm text-mutedDark leading-relaxed">
+                            <div class="legal-card p-7 sm:p-10 rounded-[16px] space-y-4 text-sm leading-relaxed">
                                 <p><strong class="text-ink">Effective Date:</strong> January 1, 2026 • <strong class="text-ink">Operator:</strong> Digital Practises (Doruk Adakoğlu, digitalpractises.com)</p>
                                 ${isPrivacy
-                                    ? `<p style="color: #666666;">Digital Practises respects your privacy and processes personal information in alignment with EU GDPR principles. When you book a consultation via zcal.co, purchase digital blueprints via Ko-fi, or email collab@digitalpractises.com, your contact details are used solely to deliver requested consulting services and communications.</p>
-                                       <p style="color: #666666;">DigitalPractises ("we," "our," or "us") operates as an independent consultancy specializing in digital content creation, social media management, and brand strategy. This Privacy Policy details how we handle the personal information and sensitive data collected from visitors, prospects, and onboarding clients.</p>
-<section class="privacy-policy-section" style="color: #666666;">
-  <h3 style="margin-top: 24px; margin-bottom: 8px; color: #666666;"><strong style="color: #666666;">Information We Collect</strong></h3>
-  <ul style="list-style-type: disc; padding-left: 20px; margin-top: 8px; margin-bottom: 8px; color: #666666;">
-    <li><strong style="color: #666666;">Discovery Data:</strong> Names, company names, emails, and social media analytics provided voluntarily via our onboarding forms and questionnaires.</li>
-    <li><strong style="color: #666666;">Scheduling Log:</strong> Information entered when booking strategy sessions through zcal.</li>
-    <li><strong style="color: #666666;">Technical Data:</strong> Standard website performance data collected via analytics to track visitor-to-lead patterns.</li>
-  </ul>
-  <p style="color: #666666;">We do not sell, trade, or distribute your personal or corporate data to unauthorized third parties.</p>
+                                    ? `<p>Digital Practises respects your privacy and processes personal information in alignment with EU GDPR principles. When you book a consultation via zcal.co, purchase digital blueprints via Ko-fi, or email collab@digitalpractises.com, your contact details are used solely to deliver requested consulting services and communications.</p>
+                                       <p">DigitalPractises ("we," "our," or "us") operates as an independent consultancy specializing in digital content creation, social media management, and brand strategy. This Privacy Policy details how we handle the personal information and sensitive data collected from visitors, prospects, and onboarding clients.</p>
+<section class="privacy-policy-section">
+  <h3 style="margin-top: 24px; margin-bottom: 8px;"><strong>Information We Collect</strong></h3>
+<ul style="list-style-type: disc; padding-left: 20px; margin-top: 8px; margin-bottom: 8px;">
+  <li><strong>Discovery Data:</strong> Names, company names, emails, and social media analytics provided voluntarily via our onboarding forms and questionnaires.</li>
+  <li><strong>Scheduling Log:</strong> Information entered when booking strategy sessions through zcal.</li>
+  <li><strong>Technical Data:</strong> Standard website performance data collected via analytics to track visitor-to-lead patterns.</li>
+</ul>
+  <p>We do not sell, trade, or distribute your personal or corporate data to unauthorized third parties.</p>
 </section>`
                                     : `<p>Welcome to DigitalPractises. By browsing this website, viewing our professional strategy portfolio, or utilizing our automated onboarding pipelines, you agree to comply with and be bound by these Terms of Service.</p>
   <h4><strong>Intellectual Property Rights</strong></h4>
@@ -3093,7 +3093,7 @@ body:not(.article-view) .text-ink,
                     date: meta.date || "",
                     excerpt: meta.excerpt || cleanExcerptText.slice(0, 140),
                     thumbnail: normalizeMediaPath(meta.thumbnail || meta.image || ""),
-                    body: `<section class="article-content-section" style="color: #666666;">${htmlContent}</section>`
+                    body: `<section class="article-content-section">${htmlContent}</section>`
                 };
             }
 
