@@ -1490,15 +1490,16 @@ body:not(.article-view) .text-ink,
                     </article>
 
                 </div>
+<script>
+  const allArticlesEl = document.querySelector('[data-all-articles-count]') ||
+    Array.from(document.querySelectorAll('a, button, span')).find(el =>
+      el.textContent.trim().startsWith('All Articles')
+    );
 
-                <!-- View All 5 Articles Link -->
-                <div data-reveal style="--reveal-delay: 120ms;" class="mt-12 flex justify-center">
-                    <a href="#blog" data-route="blog" class="inline-flex items-center gap-2 text-sm font-medium text-ink border-b border-ink pb-1 hover:opacity-65 transition-opacity">
-                        <span>View all articles (5)</span>
-                        <span aria-hidden="true">→</span>
-                    </a>
-                </div>
-            </div>
+  if (allArticlesEl && typeof articles !== 'undefined' && Array.isArray(articles)) {
+    allArticlesEl.textContent = `All Articles (${articles.length})`;
+  }
+</script>
         </section>
 
     </main>
