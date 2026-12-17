@@ -8,13 +8,15 @@ media_folder: /public/media
 public_folder: /media
 
 collections:
-  - name: posts
-    label: Posts
-    label_singular: Post
-    folder: /content/posts
+  - name: "posts"
+    label: "Posts"
+    folder: "content/posts"
+    create: true
+    slug: "{{fields.slug}}"
     fields:
-      - { label: Title, name: title, widget: string }
-      - { label: Date, name: date, widget: datetime, type: date }
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "URL Slug / Link", name: "slug", widget: "string", required: false, hint: "Optional custom link ending, e.g. my-custom-post" }
+      - { label: "Date", name: "date", widget: "datetime", required: false }
       - { label: "Category", name: "category", widget: "string", required: false }
       - { label: "Cover Photo", name: "thumbnail", widget: "image", required: false }
       - { label: "Excerpt", name: "excerpt", widget: "text", required: false }
