@@ -5,7 +5,7 @@ backend:
   repo: digitalpractises/digitalpractises.github.io
 
 media_folder: /public/media
-public_folder: /media
+public_folder: /public/media
 
 collections:
   - name: "posts"
