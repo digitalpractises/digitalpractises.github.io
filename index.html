@@ -2669,6 +2669,7 @@ body:not(.article-view) .text-ink,
                     `
                 }
             };
+            
 
             // 4. Full-Screen Rotating Circular Menu Toggle
             const menuBtn = document.getElementById('circular-menu-btn');
@@ -2982,5 +2983,65 @@ body:not(.article-view) .text-ink,
             console.error('Initialization error:', err);
         }
     </script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script>
+  (async function syncSveltiaPosts() {
+    const owner = "digitalpractises";
+    const repo = "digitalpractises.github.io";
+    const folderPath = "content/posts";
+
+    if (typeof articles === "undefined") return;
+
+    function parseFrontmatter(raw) {
+      const match = raw.match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n?([\s\S]*)$/);
+      if (!match) return { meta: {}, body: raw };
+
+      const meta = {};
+      match[1].split(/\r?\n/).forEach((line) => {
+        const idx = line.indexOf(":");
+        if (idx === -1) return;
+        const key = line.slice(0, idx).trim();
+        const value = line.slice(idx + 1).trim().replace(/^["']|["']$/g, "");
+        if (key) meta[key] = value;
+      });
+
+      return { meta, body: match[2] };
+    }
+
+    try {
+      const apiRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${folderPath}`);
+      if (!apiRes.ok) return;
+
+      const items = await apiRes.json();
+      const mdFiles = items.filter((item) => item.type === "file" && item.name.endsWith(".md"));
+      if (mdFiles.length === 0) return;
+
+      for (const file of mdFiles) {
+        const mdRes = await fetch(file.download_url);
+        if (!mdRes.ok) continue;
+
+        const rawText = await mdRes.text();
+        const { meta, body } = parseFrontmatter(rawText);
+        const slug = file.name.replace(/\.md$/, "");
+        const normalizedBody = body.replace(/\]\(public\/media\//g, "](/public/media/");
+        const htmlContent = typeof marked !== "undefined" ? marked.parse(normalizedBody) : normalizedBody;
+
+        articles[slug] = {
+          category: (meta.category || "BLOG").toUpperCase(),
+          title: meta.title || slug,
+          date: meta.date || "",
+          excerpt: meta.excerpt || normalizedBody.replace(/[#*_`>[\]()-]/g, "").trim().slice(0, 150),
+          thumbnail: meta.thumbnail || "",
+          body: `<section class="article-content-section" style="color: #666666;">${htmlContent}</section>`
+        };
+      }
+
+      // Call your page's existing list/card render function here if it doesn't re-read `articles` automatically:
+      // e.g. if (typeof renderBlogPosts === "function") renderBlogPosts();
+    } catch (err) {
+      console.error("Sveltia CMS sync error:", err);
+    }
+  })();
+</script>
 </body>
 </html>
