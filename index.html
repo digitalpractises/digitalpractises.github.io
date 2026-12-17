@@ -1373,6 +1373,36 @@ body:not(.article-view) .text-ink,
                         </div>
 
                         <style>
+                            .legal-card {
+  background-color: #160f1d !important;
+  border: 1px solid rgba(169, 112, 255, 0.22) !important;
+  border-radius: 16px !important;
+  padding: 28px 36px !important;
+  color: #e4e4e7 !important;
+}
+
+.legal-card p,
+.legal-card h1,
+.legal-card h2,
+.legal-card h3,
+.legal-card ul,
+.legal-card li,
+.legal-card span,
+.legal-card strong {
+  background-color: transparent !important;
+}
+
+.legal-card h2,
+.legal-card h3,
+.legal-card strong {
+  color: #ffffff !important;
+}
+
+.legal-card p,
+.legal-card li {
+  color: #d4d4d8 !important;
+  line-height: 1.75;
+}
                             
                         .dp-reels{display:flex;justify-content:center;padding:0 16px;font-family:inherit;background:transparent}
                         .dp-phone-fade{
@@ -2932,7 +2962,7 @@ body:not(.article-view) .text-ink,
                                 </div>
                                 <a href="#home" data-route="home" class="btn-rect-dark"><span>← Back to Home</span></a>
                             </div>
-                            <div class="legal-card p-7 sm:p-10 rounded-[16px] space-y-4 text-sm leading-relaxed">
+                            <div class="legal-card space-y-4 text-sm leading-relaxed">
                                 <p><strong class="text-ink">Effective Date:</strong> January 1, 2026 • <strong class="text-ink">Operator:</strong> Digital Practises (Doruk Adakoğlu, digitalpractises.com)</p>
                                 ${isPrivacy
                                     ? `<p>Digital Practises respects your privacy and processes personal information in alignment with EU GDPR principles. When you book a consultation via zcal.co, purchase digital blueprints via Ko-fi, or email collab@digitalpractises.com, your contact details are used solely to deliver requested consulting services and communications.</p>
