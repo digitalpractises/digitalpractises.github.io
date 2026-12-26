@@ -49,7 +49,9 @@ Generic advice rarely wins consulting retainers. Each digital consulting cluster
 
 Audit Your Search-to-Pipeline Funnel Rankings only compound when your service pages, internal links, and booking paths answer buyer objections in one pass. 
 
-> Book a 60-Minute Strategy Session: [https://zcal.co/digitalpractises/60min](https://zcal.co/digitalpractises/60min)
+```plain
+Book a 60-Minute Strategy Session: https://zcal.co/digitalpractises/60min
+```
 
 4. Measure What Moves Advisory Revenue
 
