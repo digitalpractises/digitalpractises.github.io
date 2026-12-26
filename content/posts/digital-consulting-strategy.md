@@ -2,8 +2,8 @@
 title: 'Digital Consulting: How to Structure, Rank, and Convert Search Traffic in 2027'
 slug: digital-consulting-strategy
 date: 2026-12-27T02:08:00
-category: ''
-thumbnail: ''
+category: STRATEGY
+thumbnail: /public/media/2113-IMG_9012.JPG.jpg
 excerpt: ''
 ---
 
