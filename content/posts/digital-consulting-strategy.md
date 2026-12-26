@@ -38,13 +38,9 @@ Generic advice rarely wins consulting retainers. Each digital consulting cluster
 - Off-page authority: Earned mentions, partner publications, and relevant backlinks that reinforce domain trust without relying solely on paid acquisition.
 
 | Search Layer | Primary Goal | Metric That Actually Matters |
-
-\| --- | --- | --- |
-
+| --- | --- | --- |
 | Technical & Indexation | Keep key pages discoverable and fast | Crawl/index health & Core Web Vitals |
-
 | Topical Authority | Capture mid-funnel evaluation searches | Assisted pipeline & returning readers |
-
 | Brand & AI Entities | Confirm credibility during shortlisting | Branded search lift & qualified calls |
 
 Audit Your Search-to-Pipeline Funnel Rankings only compound when your service pages, internal links, and booking paths answer buyer objections in one pass. Book a 60-Minute Strategy Session: [https://zcal.co/digitalpractises/60min](https://zcal.co/digitalpractises/60min)
