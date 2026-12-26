@@ -119,6 +119,10 @@ def render_page(title, description, category, date_str, canonical_url, og_image,
     esc_cat = html.escape(category or "BLOG")
     esc_date = html.escape(date_str)
     og_tag = f'<meta property="og:image" content="{html.escape(og_image)}">' if og_image else ""
+    cover_tag = (
+        f'<figure class="cover"><img src="{html.escape(og_image)}" alt="{esc_title}" loading="eager" /></figure>'
+        if og_image else ""
+    )
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -161,7 +165,8 @@ def render_page(title, description, category, date_str, canonical_url, og_image,
     </div>
     <span class="badge">{esc_cat}</span>
     <h1>{esc_title}</h1>
-    <div class="meta">{esc_date} • Doruk Adakoğlu</div>
+        <div class="meta">{esc_date} • Doruk Adakoğlu</div>
+    {cover_tag}
     <article class="article">
       {body_html}
       <div class="cta">
@@ -191,12 +196,12 @@ def main():
             date_str = meta.get("date") or datetime.date.today().isoformat()
             description = meta.get("description") or meta.get("excerpt") or make_excerpt(body)
             thumb = (
-    meta.get("thumbnail")
-    or meta.get("image")
-    or meta.get("cover")
-    or meta.get("cover_image")
-    or ""
-)
+                meta.get("thumbnail")
+                or meta.get("image")
+                or meta.get("cover")
+                or meta.get("cover_image")
+                or ""
+            )
             if thumb and not thumb.startswith("http"):
                 thumb = f"{BASE_URL}/{thumb.lstrip('./').lstrip('/')}"
 
