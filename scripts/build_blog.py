@@ -147,7 +147,7 @@ def render_page(title, description, category, date_str, canonical_url, og_image,
     .article {{ background: rgba(157,121,188,0.14); border: 1px solid rgba(157,121,188,0.32); border-radius: 16px; padding: 32px; }}
     .article h2, .article h3, .article h4 {{ color: #e2c7fa; margin-top: 28px; margin-bottom: 10px; line-height: 1.25; }}
     .article p, .article ul, .article ol {{ margin-bottom: 16px; }}
-    .article img {{ max-width: 100%; height: auto; border-radius: 12px; margin: 16px 0; }}
+    .article img {{ max-width: 100%; height: auto; border-radius: 12px; margin: 16px 0; }}     .cover {{ margin: 0 0 24px; }}     .cover img {{ width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; display: block; }}
     .article a {{ color: #fff; text-decoration: underline; text-underline-offset: 3px; }}
     .cta {{ margin-top: 36px; padding: 24px; border-radius: 12px; background: #0f0f0f; border: 1px solid rgba(255,255,255,0.14); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }}
     .btn {{ background: #fff; color: #111; padding: 12px 20px; border-radius: 4px; text-decoration: none; font-weight: 600; font-size: 14px; }}
@@ -190,7 +190,13 @@ def main():
             category = meta.get("category") or "BLOG"
             date_str = meta.get("date") or datetime.date.today().isoformat()
             description = meta.get("description") or meta.get("excerpt") or make_excerpt(body)
-            thumb = meta.get("thumbnail") or meta.get("image") or ""
+            thumb = (
+    meta.get("thumbnail")
+    or meta.get("image")
+    or meta.get("cover")
+    or meta.get("cover_image")
+    or ""
+)
             if thumb and not thumb.startswith("http"):
                 thumb = f"{BASE_URL}/{thumb.lstrip('./').lstrip('/')}"
 
