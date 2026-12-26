@@ -32,7 +32,10 @@ def markdown_to_html(md: str) -> str:
     out = []
     in_ul = False
     in_ol = False
+    in_bq = False
+    bq_lines = []
     para = []
+    i = 0
 
     def flush_para():
         nonlocal para
@@ -51,6 +54,22 @@ def markdown_to_html(md: str) -> str:
             out.append("</ol>")
             in_ol = False
 
+    def flush_bq():
+        nonlocal in_bq, bq_lines
+        if in_bq:
+            inner = " ".join(bq_lines).strip()
+            if inner:
+                out.append(f"<blockquote>{inline_md(inner)}</blockquote>")
+            bq_lines = []
+            in_bq = False
+
+    def is_table_row(s: str) -> bool:
+        return s.startswith("|") and s.endswith("|") and s.count("|") >= 2
+
+    def is_table_sep(s: str) -> bool:
+        cells = [c.strip() for c in s.strip("|").split("|")]
+        return len(cells) >= 2 and all(re.fullmatch(r":?-{3,}:?", c) for c in cells)
+
     def inline_md(s: str) -> str:
         s = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", r'<img src="\2" alt="\1" loading="lazy" />', s)
         s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2" rel="noopener noreferrer">\1</a>', s)
@@ -59,11 +78,58 @@ def markdown_to_html(md: str) -> str:
         s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
         return s
 
-    for line in lines:
-        stripped = line.strip()
+    while i < len(lines):
+        stripped = lines[i].strip()
+
         if not stripped:
             flush_para()
             close_lists()
+            flush_bq()
+            i += 1
+            continue
+
+        # Blockquote lines
+        if stripped.startswith(">"):
+            flush_para()
+            close_lists()
+            in_bq = True
+            bq_lines.append(re.sub(r"^>\s?", "", stripped))
+            i += 1
+            continue
+        else:
+            flush_bq()
+
+        # Markdown pipe tables
+        if is_table_row(stripped) and i + 1 < len(lines) and is_table_sep(lines[i + 1].strip()):
+            flush_para()
+            close_lists()
+            headers = [c.strip() for c in stripped.strip("|").split("|")]
+            i += 2
+            rows = []
+            while i < len(lines) and is_table_row(lines[i].strip()):
+                rows.append([c.strip() for c in lines[i].strip("|").split("|")])
+                i += 1
+
+            th_html = "".join(f"<th>{inline_md(h)}</th>" for h in headers)
+            tr_html = "".join(
+                "<tr>" + "".join(f"<td>{inline_md(c)}</td>" for c in r) + "</tr>"
+                for r in rows
+            )
+            out.append(
+                f'<div class="table-wrap"><table><thead><tr>{th_html}</tr></thead><tbody>{tr_html}</tbody></table></div>'
+            )
+            continue
+
+        # Standalone CTA link line -> styled button
+        cta_match = re.fullmatch(r"\[([^\]]+)\]\(([^)]+)\)", stripped)
+        if cta_match:
+            flush_para()
+            close_lists()
+            label, url = cta_match.group(1), cta_match.group(2)
+            out.append(
+                f'<div class="cta-row"><a class="btn" href="{html.escape(url)}" target="_blank" rel="noopener noreferrer">{inline_md(label)}</a></div>'
+            )
+            i += 1
             continue
 
         h_match = re.match(r"^(#{1,4})\s+(.+)$", stripped)
@@ -72,6 +138,7 @@ def markdown_to_html(md: str) -> str:
             close_lists()
             level = len(h_match.group(1))
             out.append(f"<h{level}>{inline_md(h_match.group(2))}</h{level}>")
+            i += 1
             continue
 
         ul_match = re.match(r"^[-*+]\s+(.+)$", stripped)
@@ -84,6 +151,7 @@ def markdown_to_html(md: str) -> str:
                 out.append("<ul>")
                 in_ul = True
             out.append(f"<li>{inline_md(ul_match.group(1))}</li>")
+            i += 1
             continue
 
         ol_match = re.match(r"^\d+\.\s+(.+)$", stripped)
@@ -96,12 +164,15 @@ def markdown_to_html(md: str) -> str:
                 out.append("<ol>")
                 in_ol = True
             out.append(f"<li>{inline_md(ol_match.group(1))}</li>")
+            i += 1
             continue
 
         para.append(stripped)
+        i += 1
 
     flush_para()
     close_lists()
+    flush_bq()
     return "\n".join(out)
 
 
@@ -153,6 +224,14 @@ def render_page(title, description, category, date_str, canonical_url, og_image,
     .article p, .article ul, .article ol {{ margin-bottom: 16px; }}
     .article img {{ max-width: 100%; height: auto; border-radius: 12px; margin: 16px 0; }}     .cover {{ margin: 0 0 24px; }}     .cover img {{ width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; display: block; }}
     .article a {{ color: #fff; text-decoration: underline; text-underline-offset: 3px; }}
+    .article blockquote {{ margin: 24px 0; padding: 18px 22px; border-left: 3px solid #9d79bc; background: rgba(157,121,188,0.12); border-radius: 0 12px 12px 0; color: #f4f4f5; }}
+    .table-wrap {{ overflow-x: auto; margin: 20px 0 24px; border: 1px solid rgba(157,121,188,0.28); border-radius: 12px; }}
+    .article table {{ width: 100%; border-collapse: collapse; font-size: 14px; text-align: left; }}
+    .article th, .article td {{ padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,0.08); }}
+    .article th {{ color: #e2c7fa; font-weight: 600; background: rgba(157,121,188,0.12); }}
+    .article tr:last-child td {{ border-bottom: none; }}
+    .cta-row {{ margin: 24px 0; }}
+    .article a.btn {{ display: inline-block; text-decoration: none; }}
     .cta {{ margin-top: 36px; padding: 24px; border-radius: 12px; background: #0f0f0f; border: 1px solid rgba(255,255,255,0.14); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }}
     .btn {{ background: #9d79bc; color: #050505; padding: 12px 20px; border-radius: 4px; text-decoration: none; font-weight: 600; font-size: 14px; }}
   </style>
