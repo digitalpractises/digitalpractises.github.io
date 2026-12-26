@@ -11,7 +11,7 @@ When decision-makers evaluate digital consulting, they rarely start with a cold 
 
 An SEO-led approach treats digital consulting as a structured search system rather than a disconnected set of blog posts. Every pillar page, service breakdown, and case study should match buyer intent, reinforce entity trust, and move qualified traffic toward a clear next step.
 
-1. Map Search Intent Before Writing a Single Page
+### 1. Map Search Intent Before Writing a Single Page
 
 Broad informational queries bring readers who rarely buy, while unmapped service lines leave high-margin demand on the table. Start digital consulting content architecture by separating terms across the buying journey:
 
@@ -21,7 +21,7 @@ Broad informational queries bring readers who rarely buy, while unmapped service
 
 Pair Google Search Console query data with CRM deal notes so editorial calendars prioritize revenue-adjacent topics over vanity volume.
 
-2. Build Technical & Entity Foundations for Search and AI
+### 2. Build Technical & Entity Foundations for Search and AI
 
 Search visibility increasingly spans classic organic listings, local packs, and generative answer surfaces. Strong digital consulting sites back up copy with verifiable signals:
 
@@ -29,7 +29,7 @@ Search visibility increasingly spans classic organic listings, local packs, and 
 - Structured data & entity clarity: Consistent organization details, author credentials, service schemas, and aligned external citations.
 - Extractable answer blocks: Concise definitions, comparison tables, and concrete frameworks that human readers scan and AI systems can cite accurately.
 
-3. Connect Content Clusters to Commercial Proof
+### 3. Connect Content Clusters to Commercial Proof
 
 Generic advice rarely wins consulting retainers. Each digital consulting cluster should connect educational depth to tangible evidence:
 
@@ -46,7 +46,7 @@ Generic advice rarely wins consulting retainers. Each digital consulting cluster
 > **Audit Your Search-to-Pipeline Funnel**
 > Rankings only compound when your service pages, internal links, and booking paths answer buyer objections in one pass. [Book a 60-Minute Strategy Session ↗](https://zcal.co/digitalpractises/60min)
 
-4. Measure What Moves Advisory Revenue
+### 4. Measure What Moves Advisory Revenue
 
 Track leading indicators—impressions, non-branded clicks, and citation share—alongside commercial outcomes like qualified discovery calls, sales-cycle velocity, and organic CAC. Review underperforming pages quarterly to refresh outdated examples, consolidate overlapping posts, and sharpen calls to action.
 
