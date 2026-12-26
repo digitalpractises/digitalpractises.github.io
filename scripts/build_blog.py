@@ -54,7 +54,7 @@ def markdown_to_html(md: str) -> str:
             out.append("</ol>")
             in_ol = False
 
-        def flush_bq():
+    def flush_bq():
         nonlocal in_bq, bq_lines
         if in_bq:
             raw_bq = " ".join(bq_lines).strip()
@@ -76,6 +76,7 @@ def markdown_to_html(md: str) -> str:
                 out.append("\n".join(parts))
             bq_lines = []
             in_bq = False
+
 
     def is_table_row(s: str) -> bool:
         return s.startswith("|") and s.endswith("|") and s.count("|") >= 2
