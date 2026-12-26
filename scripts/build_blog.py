@@ -154,7 +154,7 @@ def render_page(title, description, category, date_str, canonical_url, og_image,
     .article img {{ max-width: 100%; height: auto; border-radius: 12px; margin: 16px 0; }}     .cover {{ margin: 0 0 24px; }}     .cover img {{ width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; display: block; }}
     .article a {{ color: #fff; text-decoration: underline; text-underline-offset: 3px; }}
     .cta {{ margin-top: 36px; padding: 24px; border-radius: 12px; background: #0f0f0f; border: 1px solid rgba(255,255,255,0.14); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }}
-    .btn {{ background: #fff; color: #111; padding: 12px 20px; border-radius: 4px; text-decoration: none; font-weight: 600; font-size: 14px; }}
+    .btn {{ background: #9d79bc; color: #050505; padding: 12px 20px; border-radius: 4px; text-decoration: none; font-weight: 600; font-size: 14px; }}
   </style>
 </head>
 <body>
