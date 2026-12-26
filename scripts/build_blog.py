@@ -54,12 +54,26 @@ def markdown_to_html(md: str) -> str:
             out.append("</ol>")
             in_ol = False
 
-    def flush_bq():
+        def flush_bq():
         nonlocal in_bq, bq_lines
         if in_bq:
-            inner = " ".join(bq_lines).strip()
-            if inner:
-                out.append(f"<blockquote>{inline_md(inner)}</blockquote>")
+            raw_bq = " ".join(bq_lines).strip()
+            cta_html = ""
+            match = re.search(r"\s*\[([^\]]+)\]\(([^)]+)\)\s*$", raw_bq)
+            if match:
+                label, url = match.group(1), match.group(2)
+                raw_bq = raw_bq[: match.start()].rstrip()
+                cta_html = (
+                    f'<div class="cta-row"><a class="btn" href="{html.escape(url)}" '
+                    f'target="_blank" rel="noopener noreferrer">{inline_md(label)}</a></div>'
+                )
+            parts = []
+            if raw_bq:
+                parts.append(f"<blockquote>{inline_md(raw_bq)}</blockquote>")
+            if cta_html:
+                parts.append(cta_html)
+            if parts:
+                out.append("\n".join(parts))
             bq_lines = []
             in_bq = False
 
@@ -230,7 +244,7 @@ def render_page(title, description, category, date_str, canonical_url, og_image,
     .article th, .article td {{ padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,0.08); }}
     .article th {{ color: #e2c7fa; font-weight: 600; background: rgba(157,121,188,0.12); }}
     .article tr:last-child td {{ border-bottom: none; }}
-    .cta-row {{ margin: 24px 0; }}
+    .cta-row {{ margin: 24px 0; text-align: center; }}
     .article a.btn {{ display: inline-block; text-decoration: none; }}
     .cta {{ margin-top: 36px; padding: 24px; border-radius: 12px; background: #0f0f0f; border: 1px solid rgba(255,255,255,0.14); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }}
     .btn {{ background: #9d79bc; color: #050505; padding: 12px 20px; border-radius: 4px; text-decoration: none; font-weight: 600; font-size: 14px; }}
