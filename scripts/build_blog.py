@@ -5,7 +5,7 @@ import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-BASE_URL = "https://digitalpractises.com"
+BASE_URL = "https://www.digitalpractises.com"
 POSTS_DIR = Path("content/posts")
 OUT_DIR = Path("blog")
 SITEMAP_PATH = Path("sitemap.xml")
